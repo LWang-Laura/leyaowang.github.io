@@ -7,7 +7,7 @@
   title: 'Stronger, Yet Not Better: Demystifying Self-Distillation Initialization'
   authors: '**Leyao Wang**, Rex Ying, Arman Cohan.'
   paper_url: 
-  venue: ''
+  venue: 'Under Review'
   selected: true
 - category: Preprint
   id: reflect
@@ -46,7 +46,7 @@
   title: 'SaVe-TAG: LLM-based Interpolation for Long-Tailed Text-Attributed Graphs'
   authors: '**Leyao Wang**, Yu Wang, Bo Ni, Yuying Zhao, Hanyu Wang, Yao Ma, Tyler Derr.'
   paper_url: https://arxiv.org/abs/2410.16882
-  venue: '**KDD 2026**, **NPGML@Neurips 2025**.'
+  venue: '**KDD 2026**, **NPGML@NeurIPS 2025**.'
   selected: true
 - category: Conference
   id: mindvote
@@ -63,20 +63,21 @@
   short: PASB
   image: pasb.png
   areas: [personalization, evaluation]
-  title: 'Agents Don''t Just Agree, They Remember: Benchmarking Persistent Sycophancy in Stateful Personal Agents'
-  authors: Xutao Mao, Liangjie Zhao, **Leyao Wang**, Rui Qian, Qiang Huang, Wentao Wang, Bo Han, Xiang Zheng, Cong Wang.
+  title: 'Agents Don''t Just Agree, They Remember: Benchmarking Persistent Sycophancy in Self-Improving Personal Agents'
+  authors: Xutao Mao *, Liangjie Zhao *, **Leyao Wang**, Rui Qian, Qiang Huang, Wentao Wang, Bo Han, Xiang Zheng, Cong Wang.
   paper_url: https://arxiv.org/abs/2607.10526
   venue: ''
+  selected: true
 - category: Preprint
   id: twister
   short: TWISTER
   image: twister.png
-  areas: [training,personalization]
+  areas: [training]
   title: Towards Bridging Review Sparsity in Recommendation with Textual Edge Graph Representation
   authors: '**Leyao Wang** *, Xutao Mao *, Xuhui Zhan, Yuying Zhao, Bo Ni, Ryan A. Rossi, Nesreen K. Ahmed, Tyler Derr'
   paper_url: https://arxiv.org/abs/2508.01128
   venue: ''
-- category: Preprint
+- category: Conference
   id: grasper
   short: GraSPer
   image: grasper.png
@@ -84,7 +85,7 @@
   title: Reasoning-Based Personalized Generation for Users with Sparse Data
   authors: Bo Ni, Branislav Kveton, Samyadeep Basu, Subhojyoti Mukherjee, **Leyao Wang**, Franck Dernoncourt, Sungchul Kim, Seunghyun Yoon, Zichao Wang, Ruiyi Zhang, Puneet Mathur, Jihyung Kil, Jiuxiang Gu, Nedim Lipka, Yu Wang, Ryan A. Rossi, Tyler Derr.
   paper_url: https://arxiv.org/abs/2602.21219
-  venue: ''
+  venue: '**AACL-IJCNLP 2026 (Oral)**.'
 - category: Conference
   id: user-simulation-survey
   short: User Simulation Survey

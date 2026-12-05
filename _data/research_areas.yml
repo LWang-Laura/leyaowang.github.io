@@ -1,11 +1,31 @@
 # Research directions shown on the homepage cards and used to group /publications/.
 # `key` matches the `areas` values in publications.yml.
+# `papers` sets the order of the homepage tags; each `id` matches a publication `id`.
+# `core: true` marks flagship papers (highlighted tag style).
 - key: training
-  title: Continual self-improvement from imperfect supervision
-  description: Data-centric methods and training strategies, such as on-policy self-distillation and RL post-training, that let models learn from noisy, sparse, or self-generated signals.
+  title: Learning Mechanisms & Model Adaptation
+  description: Investigating how supervision interacts with a model's internal state across post-training, data-centric learning, and parameter-efficient adaptation—balancing immediate learning gains with long-term plasticity.
+  papers:
+    - { id: stronger-yet-not-better, core: true }
+    - { id: save-tag, core: true }
+    - { id: twister }
+    - { id: pepdora }
 - key: personalization
-  title: Human-centered adaptation via long-horizon personalization
-  description: Agents that learn from sustained human interaction, maintain evolving user representations, and adapt as preferences and needs change.
+  title: Continual Learning in Human–AI Collaboration
+  description: Enabling AI agents to learn continuously from real-world human interactions—handling context-dependent, incomplete, and noisy signals to build evolving user models and support natural human–AI collaboration.
+  papers:
+    - { id: copersona, core: true }
+    - { id: mindvote, core: true }
+    - { id: pasb, core: true }
+    - { id: user-simulation-survey }
+    - { id: grasper }
+    - { id: sensor2text }
 - key: evaluation
-  title: Trustworthy oversight of adaptive systems
-  description: Reliable methods for assessing agent behavior, detecting unreliable feedback, and preventing error accumulation during continual learning.
+  title: Autonomous Learning & Trustworthy Oversight
+  description: Designing verifiable evaluation, feedback, and oversight mechanisms that allow self-improving agents to detect their own mistakes, prevent error accumulation, and operate reliably in high-stakes real-world domains.
+  papers:
+    - { id: reflect, core: true }
+    - { id: pasb, core: true }
+    - { id: srtj }
+    - { id: trustworthy-rag-survey }
+    - { id: healthcare-llm-review }
