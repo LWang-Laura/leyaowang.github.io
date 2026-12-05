@@ -21,6 +21,9 @@ url       : "https://lwang-laura.github.io"      # ① no trailing slash, no sub
 baseurl   : "/leyaowang.github.io"               # ② leading slash, the repo name
 repository: "LWang-Laura/leyaowang.github.io"    # ③ owner/repo only
 
+# --- Feature toggles ---
+show_cv   : false   # CV 暂时隐藏；改成 true 即可恢复 CV（导航、首页、页脚链接和 /cv/ 页面）
+
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html

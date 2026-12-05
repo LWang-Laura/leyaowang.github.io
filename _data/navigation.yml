@@ -12,3 +12,4 @@ main:
   - title: CV
     url: /cv/
     active_on: /cv/
+    requires: show_cv  # only shown when site.show_cv is true (_config.yml)

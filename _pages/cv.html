@@ -5,8 +5,10 @@ permalink: /cv/
 redirect_from:
   - /resume
   - /resume/
+requires: show_cv  # content only rendered when site.show_cv is true; otherwise redirects home
 ---
 
+{% if site.show_cv %}
 <div class="shell cv-page">
   <header class="page-intro">
     <p class="section-kicker">Curriculum vitae</p>
@@ -22,3 +24,11 @@ redirect_from:
   </object>
   <p class="pdf-fallback">If the preview does not appear, <a href="{{ '/assets/Resume_Leyao.pdf' | relative_url }}">open the PDF directly</a>.</p>
 </div>
+{% else %}
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="refresh" content="0; url={{ '/' | relative_url }}">
+<script>window.location.replace("{{ '/' | relative_url }}");</script>
+<div class="shell">
+  <p>This page is not available. <a href="{{ '/' | relative_url }}">Return to the homepage</a>.</p>
+</div>
+{% endif %}

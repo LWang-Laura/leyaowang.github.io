@@ -9,7 +9,7 @@
       <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
       <a href="https://github.com/{{ site.author.github | escape }}">GitHub</a>
       <a href="https://www.linkedin.com/in/{{ site.author.linkedin | escape }}/">LinkedIn</a>
-      <a href="{{ '/cv/' | relative_url }}">CV</a>
+      {% if site.show_cv %}<a href="{{ '/cv/' | relative_url }}">CV</a>{% endif %}
     </nav>
   </div>
   <div class="shell footer-bottom">
