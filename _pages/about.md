@@ -13,7 +13,7 @@ redirect_from:
       <p class="eyebrow">Researcher · Yale University</p>
       <h1 id="hero-title">Leyao <span class="name-nickname">(Laura)</span> Wang</h1>
       <p class="hero-affiliation">MSCS (thesis-track) · Yale University · New Haven, CT</p>
-      <p class="hero-statement">My research focuses on continual learning and adaptation in language models and AI agents.</p>
+      <p class="hero-statement">My research aims to understand and enable reliable lifelong learning in AI systems—moving from static models toward self-evolving agents.</p>
       <ul class="profile-links" aria-label="Academic and contact links">
         <li><a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a></li>
         <li><a href="https://github.com/{{ site.author.github | escape }}">GitHub ↗</a></li>
@@ -22,7 +22,8 @@ redirect_from:
         <li><a href="{{ '/cv/' | relative_url }}">CV ↗</a></li>
       </ul>
       <div class="hero-biography">
-        <p>Welcome! I am Leyao (Laura) Wang, a <a href="https://engineering.yale.edu/academic-study/departments/computer-science/graduate-study/master-science-program"> MSCS (thesis-track) </a> at <a href="https://www.yale.edu/"> Yale University</a> co-advised by Prof. <a href="https://www.cs.yale.edu/homes/ying-rex/"> Rex Ying</a> and Prof. <a href="https://armancohan.com/"> Arman Cohan</a>. I obtained the Bachelor of Science from <a href="https://www.vanderbilt.edu/"> Vanderbilt University</a> with <a href="https://registrar.vanderbilt.edu/academic-records/latin-honors.php"> summa cum laude </a> (the highest honor), double majoring in <a href="https://engineering.vanderbilt.edu/departments/computer-science/"> Computer Science</a> and <a href="https://as.vanderbilt.edu/math/"> Mathematics</a> and minoring in <a href="https://www.vanderbilt.edu/datascience/"> Data Science</a>. In the past, I was fortunate to work with Dr.<a href="https://tylersnetwork.github.io/"> Tyler Derr</a> and Dr. <a href="https://www.vumc.org/biostatistics/person/zhijun-yin/"> Zhijun Yin</a> at Vanderbilt University, Dr. <a href="https://bme.duke.edu/people/pranam-chatterjee/"> Pranam Chatterjee</a> at Duke University, and  Dr. <a href="https://people.csail.mit.edu/winstonchen/">Wenqiang Chen</a> from CSAIL at MIT.</p>
+        <p>Welcome! I am Leyao (Laura) Wang, an <a href="https://engineering.yale.edu/academic-study/departments/computer-science/graduate-study/master-science-program">MSCS (thesis-track)</a> student at <a href="https://www.yale.edu/"> Yale University</a> co-advised by Prof. <a href="https://www.cs.yale.edu/homes/ying-rex/"> Rex Ying</a> and Prof. <a href="https://armancohan.com/"> Arman Cohan</a>. I received my B.S. from <a href="https://www.vanderbilt.edu/"> Vanderbilt University</a>, graduating <a href="https://registrar.vanderbilt.edu/academic-records/latin-honors.php">summa cum laude</a> (the highest honor), double majoring in <a href="https://engineering.vanderbilt.edu/departments/computer-science/"> Computer Science</a> and <a href="https://as.vanderbilt.edu/math/"> Mathematics</a> and minoring in <a href="https://www.vanderbilt.edu/datascience/"> Data Science</a>. In the past, I was fortunate to work with Dr.<a href="https://tylersnetwork.github.io/"> Tyler Derr</a> and Dr. <a href="https://www.vumc.org/biostatistics/person/zhijun-yin/"> Zhijun Yin</a> at <a href="https://www.vanderbilt.edu/"> Vanderbilt University</a>, Dr. <a href="https://bme.duke.edu/people/pranam-chatterjee/"> Pranam Chatterjee</a> at <a href="https://www.duke.edu/">Duke University</a>, and Dr. <a href="https://people.csail.mit.edu/winstonchen/">Wenqiang Chen</a> from CSAIL at <a href="https://www.mit.edu/">MIT</a>.</p>
+        <p class="hero-applying">I am currently applying for CS PhD programs starting Fall 2027!</p>
       </div>
     </div>
     <figure class="hero-portrait">
@@ -36,23 +37,20 @@ redirect_from:
     <div class="section-heading">
       <div><p class="section-kicker">01 / Research</p><h2 id="research-title">Research interests</h2></div>
     </div>
-    <p class="section-lead">My research focuses on <strong>continual learning and adaptation</strong> in <strong>language models and AI agents</strong>. I aim to build systems that keep improving after deployment while retaining what they have learned and correcting their own mistakes. My work spans three connected directions:</p>
+    <p class="section-lead">My research aims to understand and enable <strong>reliable lifelong learning in AI systems</strong>—moving from static models toward <strong>self-evolving agents</strong> that continually improve while remaining trustworthy. My work spans three connected directions:</p>
     <div class="research-grid">
-      <article class="research-card">
-        <span class="research-number">01</span>
-        <h3>Self-improvement from imperfect supervision</h3>
-        <p>Data-centric methods and training strategies, such as on-policy self-distillation and RL post-training, that let models learn from noisy, sparse, or self-generated signals.</p>
-      </article>
-      <article class="research-card">
-        <span class="research-number">02</span>
-        <h3>Long-horizon personalization</h3>
-        <p>Agents that learn from sustained human interaction, maintain evolving user representations, and adapt as preferences and needs change.</p>
-      </article>
-      <article class="research-card">
-        <span class="research-number">03</span>
-        <h3>Evaluation and oversight of adaptive systems</h3>
-        <p>Reliable methods for assessing agent behavior, detecting unreliable feedback, and preventing error accumulation during continual learning.</p>
-      </article>
+      {% for area in site.data.research_areas %}
+      <details class="research-card">
+        <summary>
+          <span class="research-number">{{ forloop.index | prepend: '0' }}</span>
+          <h3>{{ area.title }}</h3>
+          <p>{{ area.description }}</p>
+        </summary>
+        <ul class="research-papers">
+          {% for ref in area.papers %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}<li{% if ref.core %} class="research-paper--core"{% endif %}><a href="{{ '/publications/' | relative_url }}#pub-{{ paper.id }}">{{ paper.short | escape }}{% if ref.core %}<span class="visually-hidden"> (core paper)</span>{% endif %}</a></li>{% endif %}{% endfor %}
+        </ul>
+      </details>
+      {% endfor %}
     </div>
   </div>
 </section>
