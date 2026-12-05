@@ -13,7 +13,7 @@ redirect_from:
       <p class="eyebrow">Researcher · Yale University</p>
       <h1 id="hero-title">Leyao <span class="name-nickname">(Laura)</span> Wang</h1>
       <p class="hero-affiliation">MSCS (thesis-track) · Yale University · New Haven, CT</p>
-      <p class="hero-statement">My research aims to understand and enable reliable lifelong learning in AI systems—moving from static models toward self-evolving agents.</p>
+      <p class="hero-statement">My research aims to understand and enable reliable lifelong learning in AI systems—moving from static models toward self-evolving agents that remain trustworthy in human–AI collaboration.</p>
       <ul class="profile-links" aria-label="Academic and contact links">
         <li><a href="{{ site.author.googlescholar | escape }}">Google Scholar ↗</a></li>
         <li><a href="https://github.com/{{ site.author.github | escape }}">GitHub ↗</a></li>
@@ -23,7 +23,6 @@ redirect_from:
       </ul>
       <div class="hero-biography">
         <p>Welcome! I am Leyao (Laura) Wang, an <a href="https://engineering.yale.edu/academic-study/departments/computer-science/graduate-study/master-science-program">MSCS (thesis-track)</a> student at <a href="https://www.yale.edu/"> Yale University</a> co-advised by Prof. <a href="https://www.cs.yale.edu/homes/ying-rex/"> Rex Ying</a> and Prof. <a href="https://armancohan.com/"> Arman Cohan</a>. I received my B.S. from <a href="https://www.vanderbilt.edu/"> Vanderbilt University</a>, graduating <a href="https://registrar.vanderbilt.edu/academic-records/latin-honors.php">summa cum laude</a> (the highest honor), double majoring in <a href="https://engineering.vanderbilt.edu/departments/computer-science/"> Computer Science</a> and <a href="https://as.vanderbilt.edu/math/"> Mathematics</a> and minoring in <a href="https://www.vanderbilt.edu/datascience/"> Data Science</a>. In the past, I was fortunate to work with Dr.<a href="https://tylersnetwork.github.io/"> Tyler Derr</a> and Dr. <a href="https://www.vumc.org/biostatistics/person/zhijun-yin/"> Zhijun Yin</a> at <a href="https://www.vanderbilt.edu/"> Vanderbilt University</a>, Dr. <a href="https://bme.duke.edu/people/pranam-chatterjee/"> Pranam Chatterjee</a> at <a href="https://www.duke.edu/">Duke University</a>, and Dr. <a href="https://people.csail.mit.edu/winstonchen/">Wenqiang Chen</a> from CSAIL at <a href="https://www.mit.edu/">MIT</a>.</p>
-        <p class="hero-applying">I am currently applying for CS PhD programs starting Fall 2027!</p>
       </div>
     </div>
     <figure class="hero-portrait">
