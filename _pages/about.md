@@ -39,16 +39,34 @@ redirect_from:
     <p class="section-lead">My research aims to understand and enable <strong>reliable lifelong learning in AI systems</strong>—moving from static models toward <strong>self-evolving agents</strong> that continually improve while remaining trustworthy. My work spans three connected directions:</p>
     <div class="research-grid">
       {% for area in site.data.research_areas %}
-      <details class="research-card">
-        <summary>
-          <span class="research-number">{{ forloop.index | prepend: '0' }}</span>
-          <h3>{{ area.title }}</h3>
-          <p>{{ area.description }}</p>
-        </summary>
-        <ul class="research-papers">
-          {% for ref in area.papers %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}<li{% if ref.core %} class="research-paper--core"{% endif %}><a href="{{ '/publications/' | relative_url }}#pub-{{ paper.id }}">{{ paper.short | escape }}{% if ref.core %}<span class="visually-hidden"> (core paper)</span>{% endif %}</a></li>{% endif %}{% endfor %}
+      <article class="research-card">
+        <span class="research-number">{{ forloop.index | prepend: '0' }}</span>
+        <h3>{{ area.title }}</h3>
+        <p class="research-description">{{ area.description }}</p>
+        <ul class="research-thumbs">
+          {% for ref in area.papers %}{% if ref.thumb %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}
+          {% if paper.paper_url and paper.paper_url != empty %}{% assign paper_href = paper.paper_url %}{% else %}{% assign paper_href = '/publications/' | relative_url | append: '#pub-' | append: paper.id %}{% endif %}
+          <li>
+            <a class="research-thumb" href="{{ paper_href | escape }}">
+              <span class="research-thumb-figure">
+                {% if paper.image and paper.image != empty %}<img src="{{ '/images/publications/' | append: paper.image | relative_url }}" loading="lazy" decoding="async" alt="Overview figure for {{ paper.short | escape }}">{% else %}<span class="publication-thumb-placeholder" aria-hidden="true">{{ paper.short | escape }}</span>{% endif %}
+              </span>
+              <span class="research-thumb-title">{{ paper.short | escape }}</span>
+              <span class="research-thumb-venue">{% if paper.venue == empty %}Preprint{% else %}{{ paper.venue | remove: '**' | escape }}{% endif %}</span>
+            </a>
+          </li>
+          {% endif %}{% endif %}{% endfor %}
         </ul>
-      </details>
+        <details class="research-all">
+          <summary>All {{ area.papers.size }} papers</summary>
+          <ul class="research-papers">
+            {% for ref in area.papers %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}
+            {% if paper.paper_url and paper.paper_url != empty %}{% assign paper_href = paper.paper_url %}{% else %}{% assign paper_href = '/publications/' | relative_url | append: '#pub-' | append: paper.id %}{% endif %}
+            <li{% if ref.core %} class="research-paper--core"{% endif %}><a href="{{ paper_href | escape }}">{{ paper.title | escape }}{% if ref.core %}<span class="visually-hidden"> (core paper)</span>{% endif %}</a><span class="research-paper-venue">{% if paper.venue == empty %}Preprint{% else %}{{ paper.venue | remove: '**' | escape }}{% endif %}</span></li>
+            {% endif %}{% endfor %}
+          </ul>
+        </details>
+      </article>
       {% endfor %}
     </div>
   </div>
