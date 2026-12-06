@@ -19,11 +19,7 @@
   {% assign venue_last = venue | slice: -1, 1 %}
   {% if venue_last == '.' %}{% assign venue_len = venue.size | minus: 1 %}{% assign venue = venue | slice: 0, venue_len | strip %}{% endif %}
   {% assign venue = venue | replace: ', ', ' · ' %}
-  {% if venue == empty or venue == 'Under Review' %}
-    <p class="publication-venue publication-venue--pending">{% if venue == empty %}Preprint{% else %}{{ venue | escape }}{% endif %}</p>
-  {% else %}
-    <p class="publication-venue">{{ venue | escape }}</p>
-  {% endif %}
+  <p class="publication-venue">{% if venue == empty %}Preprint{% else %}{{ venue | escape }}{% endif %}</p>
   {% if has_paper %}
     <a class="paper-link" href="{{ pub.paper_url | escape }}" aria-label="Read paper: {{ pub.title | escape }}">Paper <span aria-hidden="true">↗</span></a>
   {% endif %}
