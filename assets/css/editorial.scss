@@ -8,6 +8,7 @@
   --muted: #526271;
   --accent: #4b7895;
   --line: #dce2e3;
+  --pending: #9a6b2f;
   --serif: "Iowan Old Style", "Baskerville", "Palatino Linotype", Georgia, serif;
   --sans: "Avenir Next", Avenir, "Segoe UI", Arial, sans-serif;
 }
@@ -94,7 +95,7 @@ h2 { font-size: clamp(2.05rem, 3vw, 3.1rem); line-height: 1.16; margin-bottom: 0
 .publication-item h3 a:hover { color: var(--accent); }
 .publication-authors { grid-column: 2; grid-row: 2; color: var(--muted); font-size: .87rem; line-height: 1.65; margin: 0; overflow-wrap: anywhere; }
 .publication-venue { grid-column: 2; grid-row: 3; margin: 6px 0 0; color: var(--ink); font-size: .9rem; font-style: italic; font-weight: 600; line-height: 1.5; letter-spacing: normal; text-transform: none; overflow-wrap: anywhere; }
-.publication-venue--pending { color: var(--muted); font-weight: 400; }
+.publication-venue--pending { color: var(--pending); }
 .self-author { color: var(--ink); font-weight: 700; }
 .paper-link { grid-column: 3; grid-row: 1 / span 3; justify-self: end; font-size: .78rem; font-weight: 700; text-decoration: none; white-space: nowrap; padding-top: 6px; }
 .paper-link span { font-size: 1rem; }
