@@ -4,9 +4,6 @@ main:
     active_on: /
   - title: Research
     url: /#research
-  - title: Publications
-    url: /publications/
-    active_on: /publications/
   - title: News
     url: /#news
   - title: CV

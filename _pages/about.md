@@ -32,46 +32,35 @@ redirect_from:
 </section>
 
 <section class="section" id="research" aria-labelledby="research-title">
+  <span id="publications" class="anchor-alias" aria-hidden="true"></span>
+  <span id="selected-publications" class="anchor-alias" aria-hidden="true"></span>
   <div class="shell">
     <div class="section-heading">
-      <div><p class="section-kicker">01 / Research</p><h2 id="research-title">Research interests</h2></div>
+      <div><p class="section-kicker">01 / Research</p><h2 id="research-title">Research &amp; selected publications</h2></div>
     </div>
     <p class="section-lead">My research aims to understand and enable <strong>reliable lifelong learning in AI systems</strong>—moving from static models toward <strong>self-evolving agents</strong> that continually improve while remaining trustworthy. My work spans three connected directions:</p>
-    <div class="research-grid">
-      {% for area in site.data.research_areas %}
-      <details class="research-card">
-        <summary>
-          <span class="research-number">{{ forloop.index | prepend: '0' }}</span>
-          <h3>{{ area.title }}</h3>
-          <p>{{ area.description }}</p>
-        </summary>
-        <ul class="research-papers">
-          {% for ref in area.papers %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}<li{% if ref.core %} class="research-paper--core"{% endif %}><a href="{{ '/publications/' | relative_url }}#pub-{{ paper.id }}">{{ paper.short | escape }}{% if ref.core %}<span class="visually-hidden"> (core paper)</span>{% endif %}</a></li>{% endif %}{% endfor %}
-        </ul>
-      </details>
-      {% endfor %}
+    {% assign marks = "①,②,③,④,⑤" | split: "," %}
+    {% for area in site.data.research_areas %}
+    <div class="research-direction" id="direction-{{ area.key }}">
+      <h3 class="direction-heading"><span class="direction-number" aria-hidden="true">{{ marks[forloop.index0] }}</span><span>{{ area.title }}</span></h3>
+      <p class="direction-summary">{{ area.summary }}</p>
+      <div class="publication-list">
+        {% for ref in area.papers %}{% if ref.featured %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}{% include editorial-publication.html publication=paper %}{% endif %}{% endif %}{% endfor %}
+      </div>
+      {% assign also_count = 0 %}{% for ref in area.papers %}{% unless ref.featured %}{% assign also_count = also_count | plus: 1 %}{% endunless %}{% endfor %}
+      {% if also_count > 0 %}
+      <p class="direction-also">Also: {% assign first = true %}{% for ref in area.papers %}{% unless ref.featured %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}{% unless first %} · {% endunless %}{% assign first = false %}{% if ref.see %}{% assign see_index = ref.see | minus: 1 %}<a href="#pub-{{ paper.id }}">{{ paper.short | escape }} (see {{ marks[see_index] }})</a>{% else %}<a href="{{ '/publications/' | relative_url }}#pub-{{ paper.id }}">{{ paper.short | escape }}</a>{% endif %}{% endif %}{% endunless %}{% endfor %}</p>
+      {% endif %}
     </div>
-  </div>
-</section>
-
-<section class="section" id="selected-publications" aria-labelledby="selected-title">
-  <div class="shell">
-    <div class="section-heading">
-      <div><p class="section-kicker">02 / Selected work</p><h2 id="selected-title">Selected publications</h2></div>
-      <a class="text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">↗</span></a>
-    </div>
-    <div class="publication-list">
-      {% for publication in site.data.publications %}
-        {% if publication.selected %}{% include editorial-publication.html publication=publication %}{% endif %}
-      {% endfor %}
-    </div>
+    {% endfor %}
+    <p class="direction-all"><a class="text-link" href="{{ '/publications/' | relative_url }}">All publications <span aria-hidden="true">↗</span></a></p>
   </div>
 </section>
 
 <section class="section" id="news" aria-labelledby="news-title">
   <div class="shell">
     <div class="section-heading">
-      <div><p class="section-kicker">03 / Updates</p><h2 id="news-title">News</h2></div>
+      <div><p class="section-kicker">02 / Updates</p><h2 id="news-title">News</h2></div>
     </div>
     <ol class="news-list">
       {% for item in site.data.news limit:6 %}
