@@ -52,7 +52,6 @@ redirect_from:
                 {% if paper.image and paper.image != empty %}<img src="{{ '/images/publications/' | append: paper.image | relative_url }}" loading="lazy" decoding="async" alt="Overview figure for {{ paper.short | escape }}">{% else %}<span class="publication-thumb-placeholder" aria-hidden="true">{{ paper.short | escape }}</span>{% endif %}
               </span>
               <span class="research-thumb-title">{{ paper.short | escape }}</span>
-              <span class="research-thumb-venue">{% if paper.venue == empty %}Preprint{% else %}{{ paper.venue | remove: '**' | escape }}{% endif %}</span>
             </a>
           </li>
           {% endif %}{% endif %}{% endfor %}

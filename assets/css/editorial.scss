@@ -69,8 +69,7 @@ h2 { font-size: clamp(2.05rem, 3vw, 3.1rem); line-height: 1.16; margin-bottom: 0
 .research-thumb { display: block; color: var(--ink); text-decoration: none; }
 .research-thumb-figure { display: block; aspect-ratio: 16 / 10; border: 1px solid var(--line); background: var(--paper); overflow: hidden; transition: border-color .15s ease; }
 .research-thumb-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.research-thumb-title { display: block; margin-top: 9px; font: 500 1.02rem/1.3 var(--serif); }
-.research-thumb-venue { display: block; margin-top: 2px; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+.research-thumb-title { display: block; margin-top: 10px; font: 500 1.02rem/1.3 var(--serif); }
 .research-thumb:hover .research-thumb-figure { border-color: var(--accent); }
 .research-thumb:hover .research-thumb-title { color: var(--accent); }
 .research-all { margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--line); }
