@@ -2,7 +2,8 @@
   One publication row in the template's table layout.
   Params: publication (an entry of _data/publications.yml),
           group (optional research-area key; used on /publications/),
-          anchor (false to omit the #pub-<id> anchor for a repeated paper).
+          anchor (false to omit the #pub-<id> anchor for a repeated paper),
+          more (true for a homepage row that stays collapsed until "Show all").
 {% endcomment %}
 {% assign pub = include.publication %}
 {% assign row_key = pub.id | append: '-' | append: include.group | default: pub.id %}
@@ -10,7 +11,7 @@
 {% assign venue = pub.venue | remove: '**' | strip %}
 {% assign venue_last = venue | slice: -1, 1 %}
 {% if venue_last == '.' %}{% assign venue_len = venue.size | minus: 1 %}{% assign venue = venue | slice: 0, venue_len | strip %}{% endif %}
-<tr{% unless include.anchor == false %} id="pub-{{ pub.id }}"{% endunless %} data-tags="{{ pub.areas | join: ',' }}"{% if include.group %} data-group="{{ include.group }}"{% endif %}>
+<tr{% if include.more %} class="publication-more"{% endif %}{% unless include.anchor == false %} id="pub-{{ pub.id }}"{% endunless %} data-tags="{{ pub.areas | join: ',' }}"{% if include.group %} data-group="{{ include.group }}"{% endif %}>
   <td class="paper-media">
     {% if pub.image and pub.image != empty %}
     <button type="button" class="zoom-figure" aria-label="Enlarge {{ pub.short | escape }} figure"><img src="{{ '/images/publications/' | append: pub.image | relative_url }}" loading="lazy" decoding="async" alt="Overview figure for {{ pub.short | escape }}"><span aria-hidden="true">⤢</span></button>

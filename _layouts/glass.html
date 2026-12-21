@@ -14,12 +14,13 @@
   <link rel="stylesheet" href="{{ glass }}template-inline.css">
   <link rel="stylesheet" href="{{ glass }}site.css">
   <script>
+    document.documentElement.classList.add('js');
     try { document.documentElement.dataset.theme = localStorage.getItem('lw-theme') || 'light'; } catch (_) { document.documentElement.dataset.theme = 'light'; }
   </script>
 </head>
 <body class="glass-site">
-  <canvas id="whale-water" aria-hidden="true"></canvas>
-  <script defer src="{{ glass }}ascii-ocean.js"></script>
+  <canvas id="butterfly-air" aria-hidden="true"></canvas>
+  <script defer src="{{ glass }}ascii-butterfly.js"></script>
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="glass-header">
     <a class="glass-monogram" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name | escape }} — home"><canvas width="96" height="96" aria-hidden="true">LW.</canvas></a>
@@ -27,7 +28,7 @@
       <span class="glass-nav-indicator" aria-hidden="true"></span>
       {% for link in site.data.navigation.main %}
         {% if link.requires and site[link.requires] != true %}{% continue %}{% endif %}
-        <a href="{{ link.url | relative_url }}"{% if link.section and page.url == '/' %} data-section="{{ link.section }}"{% endif %}{% if page.url == link.active_on and page.url != '/' %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        <a href="{{ link.url | relative_url }}"{% if page.url == link.active_on and page.url != '/' %} aria-current="page"{% endif %}>{{ link.title }}</a>
       {% endfor %}
     </nav>
     <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">

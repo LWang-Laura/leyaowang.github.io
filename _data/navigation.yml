@@ -5,11 +5,14 @@ main:
   - title: Research
     url: /#research
   - title: Publications
-    url: /publications/
-    active_on: /publications/
-    section: selected-publications  # homepage section that highlights this link while in view
+    url: /#publications-section
+    active_on: /publications/   # highlighted on the full /publications/ page
   - title: News
     url: /#news
+  - title: Service
+    url: /#service
+  - title: Awards
+    url: /#awards
   - title: CV
     url: /cv/
     active_on: /cv/

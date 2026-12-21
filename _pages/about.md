@@ -10,7 +10,7 @@ redirect_from:
 <section id="about" class="profile" aria-labelledby="profile-name">
   <aside>
     <div class="portrait-frame">
-      <img src="{{ '/images/laura2.png' | relative_url }}" width="2575" height="3417" alt="Portrait of Leyao (Laura) Wang" fetchpriority="high" decoding="async">
+      <img src="{{ '/images/leyao_wang.jpg' | relative_url }}" width="2216" height="1994" alt="Portrait of Leyao (Laura) Wang" fetchpriority="high" decoding="async">
       <nav class="portrait-dock" aria-label="Contact and profiles">
         <a aria-label="Copy email" data-hint="Copy email" href="mailto:{{ site.author.email }}" data-email="{{ site.author.email }}" id="email-copy" class="email-link" title="Click to copy email">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></a>
@@ -25,6 +25,7 @@ redirect_from:
       </nav>
     </div>
     <div class="profile-meta"><a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      {% include glass-citations-badge.html %}
       <p class="profile-affiliation">MSCS (thesis-track) · Yale University · New Haven, CT</p>
     </div>
   </aside>
@@ -34,7 +35,6 @@ redirect_from:
       <span class="profile-cjk" lang="zh-CN">王乐瑶</span>
     </div>
     <p>Welcome! I am Leyao (Laura) Wang, an <a href="https://engineering.yale.edu/academic-study/departments/computer-science/graduate-study/master-science-program">MSCS (thesis-track)</a> student at <a href="https://www.yale.edu/"> Yale University</a> co-advised by Prof. <a href="https://www.cs.yale.edu/homes/ying-rex/"> Rex Ying</a> and Prof. <a href="https://armancohan.com/"> Arman Cohan</a>. I received my B.S. from <a href="https://www.vanderbilt.edu/"> Vanderbilt University</a>, graduating <a href="https://registrar.vanderbilt.edu/academic-records/latin-honors.php">summa cum laude</a> (the highest honor), double majoring in <a href="https://engineering.vanderbilt.edu/departments/computer-science/"> Computer Science</a> and <a href="https://as.vanderbilt.edu/math/"> Mathematics</a> and minoring in <a href="https://www.vanderbilt.edu/datascience/"> Data Science</a>. In the past, I was fortunate to work with Dr.<a href="https://tylersnetwork.github.io/"> Tyler Derr</a> and Dr. <a href="https://www.vumc.org/biostatistics/person/zhijun-yin/"> Zhijun Yin</a> at <a href="https://www.vanderbilt.edu/"> Vanderbilt University</a>, Dr. <a href="https://bme.duke.edu/people/pranam-chatterjee/"> Pranam Chatterjee</a> at <a href="https://www.duke.edu/">Duke University</a>, and Dr. <a href="https://people.csail.mit.edu/winstonchen/">Wenqiang Chen</a> from CSAIL at <a href="https://www.mit.edu/">MIT</a>.</p>
-    <p>My research aims to understand and enable reliable lifelong learning in AI systems—moving from static models toward self-evolving agents that remain trustworthy in human–AI collaboration.</p>
   </div>
 </section>
 
@@ -44,43 +44,47 @@ redirect_from:
 <section id="research" class="reading-section" aria-labelledby="research-title">
   <div class="section-line"><h2 id="research-title">Research Interests</h2></div>
   <p class="section-lead">My research aims to understand and enable <strong>reliable lifelong learning in AI systems</strong>—moving from static models toward <strong>self-evolving agents</strong> that continually improve while remaining trustworthy. My work spans three connected directions:</p>
-  <ol class="updates research-list">
+  <div class="research-grid">
     {% for area in site.data.research_areas %}
-    <li class="news-entry research-entry">
-      <span class="news-date-badge research-number">{{ forloop.index | prepend: '0' }}</span>
-      <div class="research-body">
-        <h3>{{ area.title }}</h3>
-        <p class="research-description">{{ area.description }}</p>
-        <ul class="research-thumbs">
-          {% for ref in area.papers %}{% if ref.thumb %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}
+    <article class="research-card">
+      <span class="research-card-number">{{ forloop.index | prepend: '0' }}</span>
+      <h3 class="research-card-title">{{ area.title }}</h3>
+      <p class="research-card-description">{{ area.description }}</p>
+      <ul class="research-card-thumbs">
+        {% for ref in area.papers %}{% if ref.thumb %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}
+        {% if paper.paper_url and paper.paper_url != empty %}{% assign paper_href = paper.paper_url %}{% else %}{% assign paper_href = '/publications/' | relative_url | append: '#pub-' | append: paper.id %}{% endif %}
+        <li><a class="research-card-thumb" href="{{ paper_href | escape }}"><span class="research-card-figure">{% if paper.image and paper.image != empty %}<img src="{{ '/images/publications/' | append: paper.image | relative_url }}" loading="lazy" decoding="async" alt="">{% endif %}</span><span class="research-card-thumb-title">{{ paper.short | escape }}</span></a></li>
+        {% endif %}{% endif %}{% endfor %}
+      </ul>
+      <details class="research-card-all">
+        <summary>All {{ area.papers.size }} papers</summary>
+        <ul class="research-card-papers">
+          {% for ref in area.papers %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}
           {% if paper.paper_url and paper.paper_url != empty %}{% assign paper_href = paper.paper_url %}{% else %}{% assign paper_href = '/publications/' | relative_url | append: '#pub-' | append: paper.id %}{% endif %}
-          <li><a class="research-thumb" href="{{ paper_href | escape }}">{% if paper.image and paper.image != empty %}<img src="{{ '/images/publications/' | append: paper.image | relative_url }}" loading="lazy" decoding="async" alt="">{% endif %}<span>{{ paper.short | escape }}</span></a></li>
-          {% endif %}{% endif %}{% endfor %}
+          <li{% if ref.core %} class="research-card-paper--core"{% endif %}><a href="{{ paper_href | escape }}">{{ paper.title | escape }}{% if ref.core %}<span class="visually-hidden"> (core paper)</span>{% endif %}</a> <span class="research-card-paper-venue">{% if paper.venue == empty %}Preprint{% else %}{{ paper.venue | remove: '**' | escape }}{% endif %}</span></li>
+          {% endif %}{% endfor %}
         </ul>
-        <details class="research-all">
-          <summary>All {{ area.papers.size }} papers</summary>
-          <ul class="research-papers">
-            {% for ref in area.papers %}{% assign paper = site.data.publications | where: 'id', ref.id | first %}{% if paper %}
-            {% if paper.paper_url and paper.paper_url != empty %}{% assign paper_href = paper.paper_url %}{% else %}{% assign paper_href = '/publications/' | relative_url | append: '#pub-' | append: paper.id %}{% endif %}
-            <li{% if ref.core %} class="research-paper--core"{% endif %}><a href="{{ paper_href | escape }}">{{ paper.title | escape }}{% if ref.core %}<span class="visually-hidden"> (core paper)</span>{% endif %}</a> <span class="research-paper-venue">{% if paper.venue == empty %}Preprint{% else %}{{ paper.venue | remove: '**' | escape }}{% endif %}</span></li>
-            {% endif %}{% endfor %}
-          </ul>
-        </details>
-      </div>
-    </li>
+      </details>
+    </article>
     {% endfor %}
-  </ol>
+  </div>
 </section>
 
-<section id="selected-publications" class="reading-section" aria-labelledby="selected-title">
-  <div class="section-line"><h2 id="selected-title">Selected Publications</h2><a href="{{ '/publications/' | relative_url }}">All publications ↗</a></div>
+<section id="publications-section" class="reading-section" aria-labelledby="publications-title">
+  <span id="selected-publications" class="anchor-compat" aria-hidden="true"></span>
+  {%- assign pubs_selected = site.data.publications | where: 'selected', true -%}
+  {%- assign pubs_more = site.data.publications | where_exp: 'pub', 'pub.selected != true' -%}
+  <div class="section-line"><h2 id="publications-title">Publications</h2><a target="_blank" rel="noopener noreferrer" href="{{ site.author.googlescholar | escape }}"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path></svg>Google Scholar ↗</a></div>
   {% include glass-paper-key.html %}
   {% include glass-tag-filter.html %}
-  <table id="publications" class="publications-table" data-limit="5"><tbody>
-    {% for publication in site.data.publications %}{% if publication.selected %}{% include glass-publication.html publication=publication %}{% endif %}{% endfor %}
-    <tr class="publication-toggle-row" id="publicationToggleRow">
-      <td colspan="2"><button class="publication-list-toggle" id="publicationToggle" type="button" aria-expanded="false"></button></td>
+  <table id="publications" class="publications-table" data-collapsible="true" data-total="{{ site.data.publications.size }}"><tbody>
+    {% for publication in pubs_selected %}{% include glass-publication.html publication=publication %}{% endfor %}
+    {% for publication in pubs_more %}{% include glass-publication.html publication=publication more=true %}{% endfor %}
+    {% if pubs_more.size > 0 %}
+    <tr class="publication-toggle-row" id="publicationToggleRow" hidden>
+      <td colspan="2"><button class="publication-list-toggle" id="publicationToggle" type="button" aria-expanded="false" aria-controls="publications">Show all publications ({{ site.data.publications.size }}) <span aria-hidden="true">↓</span></button></td>
     </tr>
+    {% endif %}
   </tbody></table>
 </section>
 
@@ -104,4 +108,7 @@ redirect_from:
     </div>
   </dialog>
 </section>
+
+{% include glass-service.html %}
+{% include glass-awards.html %}
 </main>

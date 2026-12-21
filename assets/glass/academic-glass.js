@@ -43,11 +43,11 @@
     themeLabel();
   });
 
-  // Links to sections of the current page follow the scroll position; the
-  // others (e.g. Publications on the homepage) only show where you are.
+  // Links to sections of the current page follow the scroll position; on
+  // other pages the link marked aria-current (e.g. Publications) is shown.
   const here = path => path.replace(/index\.html$/, '').replace(/\/?$/, '/');
-  const sectionOf = link => link.dataset.section || decodeURIComponent(link.hash.slice(1));
-  const local = links.filter(link => link.dataset.section || (link.hash && here(link.pathname) === here(location.pathname)));
+  const sectionOf = link => decodeURIComponent(link.hash.slice(1));
+  const local = links.filter(link => link.hash && here(link.pathname) === here(location.pathname));
   const fixed = links.find(link => link.hasAttribute('aria-current')) || local[0] || null;
   function select(link) {
     if (!link) { indicator.style.opacity = '0'; return; } // no item for this page (e.g. 404)
@@ -78,7 +78,10 @@
   update();
 })();
 
-// Publication filter by research area, with the template's "show more" row.
+// Publications: research-area filter (template tag-filter) and, on the
+// homepage, selected papers first with the rest expanding in place.
+// Without JavaScript every row stays visible (the collapse is CSS keyed on
+// html.js, set in the layout's <head>).
 (() => {
   const table = document.getElementById('publications');
   const filter = document.getElementById('tagFilter');
@@ -86,22 +89,31 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const rows = [...table.querySelectorAll('tr[data-tags]')];
   const headings = [...table.querySelectorAll('tr[data-group]')];
+  const grouped = headings.length > 0;
+  const collapsible = table.dataset.collapsible === 'true';
   const toggleRow = document.getElementById('publicationToggleRow');
   const toggle = document.getElementById('publicationToggle');
-  const maxVisible = Number(table.dataset.limit) || Infinity;
+  const total = Number(table.dataset.total) || rows.length;
   let activeTag = 'all';
   let expanded = false;
 
   filter.querySelectorAll('.tag-btn').forEach(btn => {
     const tag = btn.dataset.tag;
-    const inTag = headings.length ? row => row.dataset.group === tag
+    const inTag = grouped ? row => row.dataset.group === tag
       : row => row.dataset.tags.split(',').includes(tag);
     const count = btn.dataset.count || (tag === 'all' ? rows.length : rows.filter(inTag).length);
     btn.insertAdjacentHTML('beforeend', '<span class="tag-count">' + count + '</span>');
   });
 
+  const shown = row => getComputedStyle(row).display !== 'none';
+  function animateIn(list) {
+    if (reduced.matches) return;
+    list.forEach(row => row.animate([
+      { opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }
+    ], { duration: 280, easing: 'cubic-bezier(.2,.8,.2,1)' }));
+  }
+
   function update() {
-    const grouped = headings.length > 0;
     const matches = row => {
       if (activeTag === 'all') return true;
       // On the grouped page a paper is listed once per area: show only the
@@ -109,18 +121,19 @@
       if (grouped) return row.dataset.group === activeTag;
       return row.dataset.tags.split(',').includes(activeTag);
     };
-    const matching = rows.filter(matches);
-    rows.forEach(row => { row.style.display = 'none'; });
-    matching.forEach((row, i) => { if (expanded || i < maxVisible) row.style.display = ''; });
+    rows.forEach(row => { row.style.display = matches(row) ? '' : 'none'; });
     headings.forEach(head => {
       head.style.display = activeTag === 'all' || head.dataset.group === activeTag ? '' : 'none';
     });
-    if (toggleRow) {
-      const extra = matching.length - maxVisible;
-      toggleRow.style.display = extra > 0 ? '' : 'none';
-      toggle.textContent = expanded ? 'Show fewer publications'
-        : 'Show ' + extra + ' more publication' + (extra === 1 ? '' : 's');
-      toggle.setAttribute('aria-expanded', String(expanded));
+    if (collapsible) {
+      // A specific area always lists all its papers; "All" uses the toggle.
+      table.classList.toggle('is-expanded', expanded || activeTag !== 'all');
+      if (toggleRow) {
+        toggleRow.hidden = activeTag !== 'all';
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.innerHTML = expanded ? 'Show fewer <span aria-hidden="true">↑</span>'
+          : 'Show all publications (' + total + ') <span aria-hidden="true">↓</span>';
+      }
     }
     filter.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tag === activeTag)));
     document.dispatchEvent(new Event('papers-changed'));
@@ -134,21 +147,27 @@
     activeTag = btn.dataset.tag;
     expanded = false;
     update();
-    if (reduced.matches) return;
-    requestAnimationFrame(() => {
-      rows.forEach(row => {
-        if (getComputedStyle(row).display !== 'none') row.animate([
-          { opacity: .45, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }
-        ], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' });
-      });
-    });
+    requestAnimationFrame(() => animateIn(rows.filter(shown)));
   });
-  toggle?.addEventListener('click', () => { expanded = !expanded; update(); });
 
-  // A link to #pub-<id> selects "All" so the paper is never hidden.
+  toggle?.addEventListener('click', () => {
+    const before = toggle.getBoundingClientRect().top;
+    const hiddenBefore = rows.filter(row => !shown(row));
+    expanded = !expanded;
+    update();
+    if (expanded) {
+      animateIn(hiddenBefore.filter(shown));
+    } else {
+      // Keep the button where it was on screen instead of jumping past the list.
+      scrollBy({ top: toggle.getBoundingClientRect().top - before, behavior: 'instant' });
+      toggle.focus({ preventScroll: true });
+    }
+  });
+
+  // A link to #pub-<id> (or a hidden paper) must never land on a hidden row.
   function reveal() {
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-    if (target && table.contains(target)) {
+    if (target && table.contains(target) && !shown(target)) {
       expanded = true; activeTag = 'all';
       filter.querySelectorAll('.tag-btn').forEach(b => b.classList.toggle('active', b.dataset.tag === 'all'));
       update();

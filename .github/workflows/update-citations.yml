@@ -1,0 +1,54 @@
+name: Update Google Scholar citations
+
+# Daily refresh of _data/gs_data_shieldsio.json (the homepage citations badge).
+# Optional: add a SERPAPI_KEY repository secret for more reliable retrieval;
+# without it the public Scholar profile page is read directly.
+
+on:
+  schedule:
+    - cron: '23 7 * * *'   # every day, 07:23 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write          # only to commit the updated JSON file
+
+concurrency:
+  group: update-citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch citation count
+        id: fetch
+        continue-on-error: true   # keep the last good count if Scholar is unavailable
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python scripts/update_scholar_citations.py
+
+      - name: Report failure
+        if: steps.fetch.outcome == 'failure'
+        run: echo "::warning title=Citations not updated::Google Scholar could not be read; the existing badge count was kept."
+
+      - name: Commit if the count changed
+        if: steps.fetch.outcome == 'success'
+        run: |
+          if git diff --quiet -- _data/gs_data_shieldsio.json; then
+            echo "Count unchanged; no commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/gs_data_shieldsio.json
+          git commit -m "Update Google Scholar citation count"
+          git push

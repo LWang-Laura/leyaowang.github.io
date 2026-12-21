@@ -17,7 +17,23 @@ is licensed under the SIL Open Font License 1.1 (`assets/glass/fonts/Outfit-OFL.
   `thumb: true` shows a thumbnail chip and `core: true` bolds it in the "All N papers" list.
 - **News**: `_data/news.yml`, newest first. `date: MM/YYYY` and a Markdown `body`.
   The six newest show on the homepage; "All news" opens the full list.
+- **Service**: `_data/service.yml`, one entry per role with an ordered `venues` list (shown comma-separated).
+- **Teaching**: `_data/teaching.yml`, the role label plus `groups`, each a `university` with its `courses` (`code`, `title`).
+- **Awards**: `_data/awards.yml`, newest first: `date: MM/YYYY`, `title`, optional Markdown `details`.
+- **Homepage publications**: papers with `selected: true` are listed first; the rest open with
+  "Show all publications (N)". N and the area counts come from `publications.yml` automatically.
 - **Navigation**: `_data/navigation.yml`. The CV link appears only when `show_cv: true` in `_config.yml`.
+
+## Google Scholar citations badge
+
+- The count lives in `_data/gs_data_shieldsio.json` (shields.io endpoint format) and is also served
+  at `/assets/gs_data_shieldsio.json`. The badge is hidden if the value is missing or not a whole number.
+- `.github/workflows/update-citations.yml` runs `scripts/update_scholar_citations.py` daily (07:23 UTC)
+  and on demand (Actions → "Update Google Scholar citations" → Run workflow). It commits only when the
+  count changes; if Scholar cannot be read, the last good count is kept and the run shows a warning.
+- Scholar often blocks GitHub's servers. For reliable updates add a free [SerpApi](https://serpapi.com/)
+  key as the repository secret `SERPAPI_KEY`. To change profiles, edit `SCHOLAR_ID` in the script.
+- Scheduled workflows run only from the default branch (`master`), so updates start after this is merged.
 
 The original Academic Pages documentation follows.
 

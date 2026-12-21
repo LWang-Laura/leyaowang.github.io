@@ -1,0 +1,9 @@
+{% comment %} "Awards and Honors": date-aligned list in the News row style. Data: _data/awards.yml. {% endcomment %}
+<section id="awards" class="reading-section" aria-labelledby="awards-title">
+  <div class="section-line"><h2 id="awards-title">Awards and Honors</h2></div>
+  <ul class="updates award-list">
+    {% for award in site.data.awards %}
+    <li class="news-entry award-entry">{% include glass-month.html date=award.date %}<span><span class="award-title">{{ award.title }}</span>{% if award.details %}<span class="award-details">{{ award.details | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span>{% endif %}</span></li>
+    {% endfor %}
+  </ul>
+</section>

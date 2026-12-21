@@ -1,0 +1,6 @@
+# Academic service, shown in "Service and Teaching" on the homepage.
+# One entry per role; `venues` are shown inline, comma-separated, in this order.
+- role: Area Chair
+  venues: [WWW 2027]
+- role: Reviewer / Secondary Reviewer
+  venues: [ICLR 2027, NAACL 2027, EACL 2027, ACL 2026, AAAI 2026, KDD 2025, TKDD, TAI, JMIR]

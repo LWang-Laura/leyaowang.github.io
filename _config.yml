@@ -192,6 +192,7 @@ exclude:
   - tmp
   - vendor
   - publication_figures
+  - scripts
 keep_files:
   - .git
   - .svn

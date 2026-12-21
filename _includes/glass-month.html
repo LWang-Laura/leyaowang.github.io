@@ -1,0 +1,7 @@
+{%- comment -%} <time> badge for an MM/YYYY date, e.g. 09/2026 -> "Sep. 2026" (News and Awards). {%- endcomment -%}
+{%- assign month = include.date | slice: 0, 2 -%}
+{%- assign year = include.date | slice: 3, 4 -%}
+{%- capture iso %}{{ year }}-{{ month }}-01{% endcapture -%}
+{%- assign label = iso | date: '%b' -%}
+{%- unless label == 'May' %}{% assign label = label | append: '.' %}{% endunless -%}
+<time class="news-date-badge" datetime="{{ year }}-{{ month }}">{{ label }} {{ year }}</time>

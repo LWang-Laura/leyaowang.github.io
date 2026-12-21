@@ -1,6 +1,1 @@
-{%- assign month = include.item.date | slice: 0, 2 -%}
-{%- assign year = include.item.date | slice: 3, 4 -%}
-{%- capture iso %}{{ year }}-{{ month }}-01{% endcapture -%}
-{%- assign label = iso | date: '%b' -%}
-{%- unless label == 'May' %}{% assign label = label | append: '.' %}{% endunless -%}
-<li class="news-entry"><time class="news-date-badge" datetime="{{ year }}-{{ month }}">{{ label }} {{ year }}</time><span>{{ include.item.body | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
+<li class="news-entry">{% include glass-month.html date=include.item.date %}<span>{{ include.item.body | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>

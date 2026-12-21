@@ -1,0 +1,28 @@
+{% comment %} "Service and Teaching": rows follow the template's service-row (role | details). Data: _data/service.yml, _data/teaching.yml. {% endcomment %}
+<section id="service" class="reading-section" aria-labelledby="service-title">
+  <div class="section-line"><h2 id="service-title">Service and Teaching</h2></div>
+  <dl class="service-list">
+    {% for item in site.data.service %}
+    <div class="service-row">
+      <dt>{{ item.role }}</dt>
+      <dd class="service-venues">{{ item.venues | join: ', ' }}</dd>
+    </div>
+    {% endfor %}
+    {% assign teaching = site.data.teaching %}
+    {% if teaching.groups.size > 0 %}
+    <div class="service-row service-row--teaching">
+      <dt>{{ teaching.role }}</dt>
+      <dd class="teaching-groups">
+        {% for group in teaching.groups %}
+        <div class="teaching-group">
+          <span class="teaching-university">{{ group.university }}</span>
+          <ul class="teaching-courses">
+            {% for course in group.courses %}<li><span class="course-code">{{ course.code }}</span> — {{ course.title }}</li>{% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </dd>
+    </div>
+    {% endif %}
+  </dl>
+</section>

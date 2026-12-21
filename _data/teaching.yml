@@ -1,0 +1,11 @@
+# Teaching, shown in "Service and Teaching" on the homepage, grouped by university.
+role: Teaching Assistant
+groups:
+  - university: Yale University
+    courses:
+      - { code: CPSC 5570, title: Sensitive Information in a Connected World }
+      - { code: CPSC 5710, title: Trustworthy Deep Learning }
+      - { code: CPSC 5770, title: Large Language Models }
+  - university: Vanderbilt University
+    courses:
+      - { code: MATH 2810, title: Statistics and Probability }

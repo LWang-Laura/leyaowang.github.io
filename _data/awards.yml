@@ -1,0 +1,16 @@
+# Awards and Honors, newest first. `date` is MM/YYYY (same format as news.yml).
+# `details` is optional Markdown (e.g. *italic*), shown in a smaller secondary style.
+- date: 05/2025
+  title: "Dean’s Award for Outstanding Scholarship"
+  details: "Vanderbilt University · *summa cum laude*, Top 5%"
+- date: 01/2025
+  title: Honorable Mention, CRA Outstanding Undergraduate Researcher Award
+- date: 04/2024
+  title: Vanderbilt University Summer Research Program
+  details: "$6,000 stipend"
+- date: 04/2024
+  title: Data Science Institute Research Program
+  details: "$6,000 stipend"
+- date: 04/2024
+  title: ISIS Summer Internship Program
+  details: "$8,000 stipend"

@@ -1,0 +1,16 @@
+{% comment %}
+  Google Scholar citations badge (style of the w-r-s.github.io template).
+  The count comes from _data/gs_data_shieldsio.json, refreshed daily by
+  .github/workflows/update-citations.yml. Rendered only for a valid count.
+{% endcomment %}
+{%- assign gs = site.data.gs_data_shieldsio -%}
+{%- assign gs_message = gs.message | default: '' | strip -%}
+{%- assign gs_count = gs_message | plus: 0 -%}
+{%- assign gs_check = gs_count | append: '' -%}
+{%- if gs_message != '' and gs_check == gs_message and gs_count >= 0 -%}
+<div class="metrics">
+  <a class="metrics-badge" href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar citations: {{ gs_count }}">
+    <img src="https://img.shields.io/badge/citations-{{ gs_count }}-0875E1?logo=Google%20Scholar&amp;logoColor=white&amp;labelColor=1550B8&amp;style=flat" height="20" alt="Google Scholar citations: {{ gs_count }}" decoding="async">
+  </a>
+</div>
+{%- endif -%}
