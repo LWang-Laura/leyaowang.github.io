@@ -263,3 +263,11 @@ body .mountain-actions .mountain-cta:is(:hover,:focus,:active) {background-color
 #butterfly-air {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 @media print, (forced-colors: active) {#butterfly-air {display:none}}
 #publications td a {color:var(--link)}
+
+/* Contribution legend under the Publications heading: one muted line, wraps on narrow screens. */
+#academic-content .paper-key {display:flex;flex-wrap:wrap;gap:4px 24px;margin:6px 0 14px;color:var(--muted);font-size:13.5px;font-weight:400;line-height:1.5}
+.paper-key-item {white-space:nowrap}
+.paper-key-symbol {font-weight:600;color:var(--secondary)}
+@media(max-width:560px){.paper-key-item {white-space:normal}}
+/* * and † after author names. */
+.publication-authors sup.author-mark {font-size:.75em;line-height:0;margin-left:1px;vertical-align:.5em;font-weight:inherit}

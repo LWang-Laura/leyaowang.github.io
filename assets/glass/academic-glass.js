@@ -145,7 +145,6 @@
     filter.querySelectorAll('.tag-btn').forEach(item => item.classList.remove('active'));
     btn.classList.add('active');
     activeTag = btn.dataset.tag;
-    expanded = false;
     update();
     requestAnimationFrame(() => animateIn(rows.filter(shown)));
   });
