@@ -1,3 +1,26 @@
+# Leyao (Laura) Wang — personal website
+
+The homepage (`_pages/about.md`) and `/publications/` (`_pages/publications.md`) use the `glass` layout,
+a Jekyll adaptation of the design of [w-r-s.github.io](https://github.com/w-r-s/w-r-s.github.io) by Rongsheng Wang.
+That repository has no license file; its README invites reuse ("If you like it, feel free to steal this template").
+Its HTML, CSS and JavaScript were adapted with credit (see the page footer and the headers of `assets/glass/*`);
+none of the template author's content, images or analytics were kept. The Outfit font in `assets/glass/fonts/`
+is licensed under the SIL Open Font License 1.1 (`assets/glass/fonts/Outfit-OFL.txt`).
+
+## Editing content (no HTML needed)
+
+- **Publications**: `_data/publications.yml`. One entry per paper: `id`, `short`, `title`, `authors`
+  (wrap your name as `**Leyao Wang**` to bold it; `*` and `^` marks stay as typed), `venue`
+  (empty shows "Preprint"), `paper_url`, `image` (file in `images/publications/`), `areas`
+  (keys from `research_areas.yml`), and `selected: true` to show it on the homepage.
+- **Research areas**: `_data/research_areas.yml`. Each area's `papers` list sets the homepage order;
+  `thumb: true` shows a thumbnail chip and `core: true` bolds it in the "All N papers" list.
+- **News**: `_data/news.yml`, newest first. `date: MM/YYYY` and a Markdown `body`.
+  The six newest show on the homepage; "All news" opens the full list.
+- **Navigation**: `_data/navigation.yml`. The CV link appears only when `show_cv: true` in `_config.yml`.
+
+The original Academic Pages documentation follows.
+
 # Academic Pages
 **Academic Pages is a Github Pages template for academic websites.**
 

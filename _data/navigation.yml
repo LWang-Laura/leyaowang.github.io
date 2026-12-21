@@ -7,6 +7,7 @@ main:
   - title: Publications
     url: /publications/
     active_on: /publications/
+    section: selected-publications  # homepage section that highlights this link while in view
   - title: News
     url: /#news
   - title: CV

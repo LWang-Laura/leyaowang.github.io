@@ -1,0 +1,44 @@
+{% comment %}
+  One publication row in the template's table layout.
+  Params: publication (an entry of _data/publications.yml),
+          group (optional research-area key; used on /publications/),
+          anchor (false to omit the #pub-<id> anchor for a repeated paper).
+{% endcomment %}
+{% assign pub = include.publication %}
+{% assign row_key = pub.id | append: '-' | append: include.group | default: pub.id %}
+{% assign has_paper = false %}{% if pub.paper_url and pub.paper_url != empty %}{% assign has_paper = true %}{% endif %}
+{% assign venue = pub.venue | remove: '**' | strip %}
+{% assign venue_last = venue | slice: -1, 1 %}
+{% if venue_last == '.' %}{% assign venue_len = venue.size | minus: 1 %}{% assign venue = venue | slice: 0, venue_len | strip %}{% endif %}
+<tr{% unless include.anchor == false %} id="pub-{{ pub.id }}"{% endunless %} data-tags="{{ pub.areas | join: ',' }}"{% if include.group %} data-group="{{ include.group }}"{% endif %}>
+  <td class="paper-media">
+    {% if pub.image and pub.image != empty %}
+    <button type="button" class="zoom-figure" aria-label="Enlarge {{ pub.short | escape }} figure"><img src="{{ '/images/publications/' | append: pub.image | relative_url }}" loading="lazy" decoding="async" alt="Overview figure for {{ pub.short | escape }}"><span aria-hidden="true">⤢</span></button>
+    {% else %}
+    <div class="zoom-figure paper-placeholder" aria-hidden="true">{{ pub.short | escape }}</div>
+    {% endif %}
+  </td>
+  <td>
+    {% if has_paper %}<a class="paper-title" href="{{ pub.paper_url | escape }}" target="_blank" rel="noopener"><papertitle>{{ pub.title | escape }}</papertitle></a>{% else %}<span class="paper-title"><papertitle>{{ pub.title | escape }}</papertitle></span>{% endif %}
+    <span class="venue-badge{% if venue != empty and venue != 'Under Review' %} accepted{% endif %}">{% if venue == empty %}Preprint{% else %}{{ venue | escape }}{% endif %}</span>
+    <div class="publication-authors-shell">
+      <div class="publication-authors" id="authors-{{ row_key }}">
+        {%- assign names = pub.authors | split: ',' -%}
+        {%- for name in names -%}
+          {%- assign clean = name | strip -%}
+          {%- if clean == empty -%}{%- continue -%}{%- endif -%}
+          {%- if clean contains '**Leyao Wang**' -%}
+            <strong class="profile-author">{{ clean | escape | replace: '**Leyao Wang**', 'Leyao Wang' }}</strong>
+          {%- else -%}
+            <span class="profile-author">{{ clean | escape }}</span>
+          {%- endif -%}
+          {%- unless forloop.last -%}, {% endunless -%}
+        {%- endfor -%}
+      </div>
+      <button type="button" class="publication-authors-toggle" aria-controls="authors-{{ row_key }}" aria-expanded="false" aria-label="Expand author list" title="Expand author list">▶</button>
+    </div>
+    {% if has_paper %}
+    <a href="{{ pub.paper_url | escape }}" target="_blank" rel="noopener" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a>
+    {% endif %}
+  </td>
+</tr>

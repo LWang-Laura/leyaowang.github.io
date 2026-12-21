@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="{{ site.locale | default: 'en' | slice: 0, 2 }}">
+<head>
+  <meta charset="utf-8">
+  {% include base_path %}
+  {% include seo.html %}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} Feed" href="{{ '/feed.xml' | relative_url }}">
+  {% assign glass = '/assets/glass/' | relative_url %}
+  <link rel="stylesheet" href="{{ glass }}stylesheet.css">
+  <link rel="preload" href="{{ glass }}fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ glass }}academic-glass.css">
+  <link rel="stylesheet" href="{{ glass }}template-inline.css">
+  <link rel="stylesheet" href="{{ glass }}site.css">
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('lw-theme') || 'light'; } catch (_) { document.documentElement.dataset.theme = 'light'; }
+  </script>
+</head>
+<body class="glass-site">
+  <canvas id="whale-water" aria-hidden="true"></canvas>
+  <script defer src="{{ glass }}ascii-ocean.js"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="{{ '/' | relative_url }}" aria-label="{{ site.author.name | escape }} — home"><canvas width="96" height="96" aria-hidden="true">LW.</canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      {% for link in site.data.navigation.main %}
+        {% if link.requires and site[link.requires] != true %}{% continue %}{% endif %}
+        <a href="{{ link.url | relative_url }}"{% if link.section and page.url == '/' %} data-section="{{ link.section }}"{% endif %}{% if page.url == link.active_on and page.url != '/' %} aria-current="page"{% endif %}>{{ link.title }}</a>
+      {% endfor %}
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+  </header>
+
+  {{ content }}
+
+  {% include glass-footer.html %}
+
+  <button id="backToTop" type="button" title="Back to top" aria-label="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+  <div id="toast" class="toast-message" role="status" aria-live="polite">Email copied</div>
+  <script src="{{ glass }}academic-glass.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+/* Adapted from the w-r-s.github.io template (https://github.com/w-r-s/w-r-s.github.io). Template-author-specific rules for sections this site does not use are left in place but inert. */
+/* Inline styles from the template's index.html (tag filter, publication rows, toast), moved to a file. */
+  .tag-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px auto 0;
+    justify-content: center;
+  }
+  .tag-btn {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(17, 17, 17, 0.18);
+    background: rgba(var(--accent-rgb), 0.06);
+    color: var(--accent-hover);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tag-btn:hover {
+    border-color: rgba(17, 17, 17, 0.36);
+    background: rgba(var(--accent-rgb), 0.1);
+    color: var(--accent-hover);
+  }
+  .tag-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: rgba(17, 17, 17, 0.62);
+    box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.22);
+  }
+  .tag-count {
+    display: inline-block;
+    background: rgba(0,0,0,0.15);
+    color: inherit;
+    font-size: 11px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    line-height: 18px;
+    border-radius: 50%;
+    text-align: center;
+    margin-left: 5px;
+    vertical-align: middle;
+  }
+  .tag-btn.active .tag-count {
+    background: rgba(255, 255, 255, 0.22);
+    color: #fff;
+  }
+  .tag-btn:not(.active) .tag-count {
+    background: rgba(var(--accent-rgb), 0.14);
+    color: var(--accent-hover);
+  }
+  .publications-table tr[data-tags] > td {
+    border-top: 1px solid rgba(0, 0, 0, 0.14);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+    background: #fff;
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+  .publications-table tr[data-tags] > td:last-child > p {
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+  .publications-table tr[data-tags] > td:last-child > p:empty {
+    display: none;
+  }
+  .publications-table tr[data-tags] > td:first-child {
+    border-left: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 8px 0 0 8px;
+    position: relative;
+  }
+  .publications-table tr[data-tags] > td:first-child > .one,
+  .publications-table tr[data-tags] > td:first-child > .publication-wide-figure {
+    margin-top: 10px;
+  }
+  .venue-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+    color: #444;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .venue-badge.accepted {
+    color: #c62828;
+  }
+  .publication-badges {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+  .publication-badges a {
+    display: block;
+    line-height: 0;
+  }
+  .publications-table img[alt="GitHub Repo stars"] {
+    display: block;
+    height: 20px;
+    margin: 0;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+  .publications-table tr[data-tags] > td:last-child {
+    border-right: 1px solid rgba(0, 0, 0, 0.14);
+    border-radius: 0 8px 8px 0;
+    padding-left: 4px !important;
+  }
+  .publications-table tr[data-tags].publication-featured > td {
+    background: var(--highlight);
+  }
+
+  /* Copy toast */
+  .toast-message {
+    position: fixed;
+    top: var(--toast-y, 20px);
+    left: var(--toast-x, 50%);
+    transform: translate(-50%, -120%);
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    padding: 8px 16px;
+    border-radius: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 2000;
+    opacity: 0;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    border: 1px solid rgba(0,0,0,0.05);
+  }
+  .toast-message.show {
+    opacity: 1;
+    transform: translate(-50%, -135%);
+  }
