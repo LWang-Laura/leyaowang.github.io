@@ -19,7 +19,7 @@
   paper_url: https://arxiv.org/abs/2605.19196
   venue: ''
   selected: true
-- category: Preprint
+- category: Workshop
   id: srtj
   short: SRTJ
   image: srtj.png
@@ -27,7 +27,7 @@
   title: 'SRTJ: Self-Evolving Rule-Driven Training-Free LLM Jailbreaking'
   authors: Jindong Li, Ying Liu, Yali Fu, Jinjing Zhu, **Leyao Wang**, Menglin Yang, Rex Ying.
   paper_url: https://openreview.net/forum?id=ssvmggz63L&referrer=%5BAuthor%20Console%5D(%2Fgroup%3Fid%3DKDD.org%2F2026%2FResearch_Track_Cycle_2%2FAuthors%23your-submissions)
-  venue: ''
+  venue: '**ICML 2026 AIWILD Workshop**.'
 - category: Conference
   id: copersona
   short: CoPersona
