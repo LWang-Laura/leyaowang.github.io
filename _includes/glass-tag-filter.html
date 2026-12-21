@@ -1,0 +1,11 @@
+{% comment %}
+  Research-area filter in the template's tag-filter style.
+  Params: all_count (optional count shown on "All"), other (true to add an "Other work" button).
+{% endcomment %}
+<div class="tag-filter" id="tagFilter" role="group" aria-label="Filter publications by research area">
+  <button type="button" class="tag-btn active" data-tag="all"{% if include.all_count %} data-count="{{ include.all_count }}"{% endif %}>All</button>
+  {% for area in site.data.research_areas %}
+  <button type="button" class="tag-btn" data-tag="{{ area.key }}">{{ area.title }}</button>
+  {% endfor %}
+  {% if include.other %}<button type="button" class="tag-btn" data-tag="other">Other work</button>{% endif %}
+</div>

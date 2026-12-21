@@ -1,0 +1,265 @@
+/*
+ * Site-specific additions on top of the w-r-s.github.io template styles.
+ * These rules only map Leyao's existing content (research areas, the
+ * publications page, Chinese name) onto the template's visual vocabulary.
+ */
+
+.visually-hidden {position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Chinese name beside the heading: same type as the template's name button. */
+.profile-cjk {display:inline-flex;align-items:center;color:var(--secondary);font:500 21px/1.35 var(--site-font);letter-spacing:.055em}
+.biography h1 .name-nickname {color:var(--secondary)}
+.portrait-frame>img {height:auto;object-position:72% 50%}
+body .profile-meta .profile-affiliation {margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--muted);text-align:center}
+@media(max-width:700px){.profile-cjk {font-size:clamp(15px,4.5vw,18px)}}
+
+/* Section lead paragraphs in the reading column. */
+#academic-content .section-lead,
+#academic-content .page-intro {margin:10px 0 4px;color:var(--secondary);font-size:15px;line-height:1.65}
+#academic-content .section-lead strong {color:var(--ink);font-weight:600}
+
+/* Research interests: three glass cards in equal columns. Each card spans
+   five rows of a shared subgrid (number, title, description, thumbnails,
+   paper list), so these line up across the three columns. */
+#academic-content .research-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;row-gap:0;margin:18px 0 0}
+.research-card {display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;min-width:0;padding:18px 16px 14px;border:1px solid var(--line);border-radius:18px;background:var(--glass);box-shadow:inset 0 1px 1px #fff5,0 3px 16px #00000008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:transform .25s var(--ease),box-shadow .25s,border-color .25s}
+.research-card:is(:hover,:focus-within) {transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:inset 0 1px 1px #fff6,0 6px 22px #0000000f}
+[data-theme="dark"] .research-card {box-shadow:inset 0 1px 1px #ffffff14,0 3px 16px #00000026}
+[data-theme="dark"] .research-card:is(:hover,:focus-within) {box-shadow:inset 0 1px 1px #ffffff1f,0 6px 22px #00000040}
+.research-card-number {display:block;font:12px/1.5 ui-monospace,monospace;color:var(--muted)}
+#academic-content h3.research-card-title {margin:6px 0 0;font:600 16px/1.35 var(--site-font);letter-spacing:-.02em;color:var(--ink);overflow-wrap:break-word;hyphens:auto}
+body #academic-content p.research-card-description {margin:8px 0 0;font-size:13.5px;line-height:1.6;color:var(--secondary)}
+.research-card-thumbs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:start;list-style:none;margin:14px 0 0;padding:0}
+.research-card-thumbs li {min-width:0;margin:0}
+#academic-content a.research-card-thumb[href] {display:block;color:var(--ink)!important;text-decoration:none!important}
+.research-card-figure {position:relative;display:block;aspect-ratio:4/3;border:1px solid #0001;border-radius:10px;overflow:hidden;background:white}
+.research-card-figure img {position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain;transition:transform .45s var(--ease)}
+.research-card-thumb-title {display:-webkit-box;margin-top:6px;font-size:12.5px;font-weight:550;line-height:1.35;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
+#academic-content a.research-card-thumb[href]:is(:hover,:focus-visible) .research-card-figure img {transform:scale(1.04)}
+#academic-content a.research-card-thumb[href]:is(:hover,:focus-visible) .research-card-thumb-title {color:var(--link)!important}
+.research-card-all {align-self:start;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.research-card-all summary {display:flex;align-items:center;gap:6px;width:fit-content;cursor:pointer;font-size:13px;font-weight:600;color:var(--link);list-style:none}
+.research-card-all summary::-webkit-details-marker {display:none}
+.research-card-all summary::before {content:"▶";font-size:9px;transition:transform .2s var(--ease)}
+.research-card-all[open] summary::before {transform:rotate(90deg)}
+.research-card-papers {list-style:none;margin:8px 0 0;padding:0}
+.research-card-papers li {margin:0;padding:4px 0;font-size:12.5px;line-height:1.45;color:var(--muted);overflow-wrap:break-word}
+body #academic-content .research-card-papers a {font-size:12.5px}
+.research-card-paper--core a {font-weight:600}
+.research-card-paper-venue {display:block;font:11.5px/1.5 ui-monospace,monospace;color:var(--muted)}
+@supports not (grid-template-rows:subgrid) {.research-card {display:flex;flex-direction:column}.research-card-all {align-self:stretch}}
+@media(max-width:760px){
+  #academic-content .research-grid {grid-template-columns:1fr;row-gap:14px}
+  .research-card {display:flex;flex-direction:column;grid-row:auto}
+  .research-card-all {align-self:stretch}
+}
+@media(prefers-reduced-motion:reduce){.research-card,.research-card-figure img {transition:none}.research-card:is(:hover,:focus-within) {transform:none}}
+
+/* Six news items inline (the template shows five). */
+#news > .updates > .news-entry:nth-child(6) {display:grid}
+#news > .updates > .news-entry:nth-child(n+7) {display:none}
+@media(max-width:560px){#news > .updates > .news-entry:nth-child(6) {display:grid}}
+
+/* The research-area filter has long labels: let them wrap instead of the
+   template's fixed three-column mobile grid. */
+@media (max-width:560px) {
+  #tagFilter.tag-filter {display:flex;flex-wrap:wrap}
+  #tagFilter .tag-btn {padding:8px 12px;white-space:normal;text-align:left}
+}
+
+/* Publication rows without a paper link or figure. */
+#publications span.paper-title papertitle {color:var(--ink)}
+.zoom-figure.paper-placeholder {font:600 14px/1.3 var(--site-font);color:var(--secondary);text-align:center}
+#publications .resource-link svg {width:14px;height:14px;margin-right:4px;vertical-align:-2px;fill:none}
+
+/* Area headings inside the full publication table. */
+#publications tr.pub-group,#publications tr.pub-group td {display:block;background:none;border:none;padding:0}
+#publications tr.pub-group td {padding:30px 0 6px!important}
+#publications tr.pub-group:first-child td {padding-top:14px!important}
+.category-heading {display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+#academic-content .category-heading h2 {font-size:22px;font-weight:500}
+.category-heading span {font:12px/1.5 ui-monospace,monospace;color:var(--muted)}
+body #publications .category-description {margin:8px 0 0;color:var(--secondary);font-size:14px;line-height:1.6}
+
+/* Publications page title uses the template's h2 scale, one step larger. */
+#academic-content h1.page-title {font-family:inherit;font-weight:400;font-size:clamp(32px,4.6vw,40px);line-height:1.16;letter-spacing:-.035em;color:var(--ink);margin:0}
+.publications-page .paper-key {margin-top:18px}
+
+.mountain-content h2 .name-nickname {font-weight:400;opacity:.85}
+
+
+/* Citations badge under the email, as in the template's .metrics row. */
+.profile-meta .metrics {margin-top:8px}
+body .profile-meta a.metrics-badge {display:inline-flex;line-height:0;border-radius:4px;text-decoration:none;transition:transform .2s var(--ease),box-shadow .2s}
+.metrics-badge img {display:block;height:20px;width:auto;border-radius:4px}
+body .profile-meta a.metrics-badge:is(:hover,:focus-visible) {transform:translateY(-1px);box-shadow:0 3px 10px #0875e133}
+[data-theme="dark"] .metrics-badge img {box-shadow:0 0 0 1px #ffffff1f}
+@media(max-width:700px){.profile-meta .metrics {margin-top:6px}}
+
+/* Homepage publications: selected first; the rest collapse when JS runs. */
+html.js #publications[data-collapsible="true"]:not(.is-expanded) tr.publication-more {display:none}
+#publicationToggleRow[hidden] {display:none}
+.anchor-compat {display:block;height:0;scroll-margin-top:105px}
+
+/* Service and Teaching: the template's service-row (role | details), no icons. */
+#academic-content .service-list {margin-top:9px}
+#academic-content .service-row {align-items:baseline}
+#academic-content .service-row dd.service-venues {display:block;font-size:15px;line-height:1.6;color:var(--secondary)}
+#academic-content .service-row--teaching {align-items:start}
+#academic-content .service-row dd.teaching-groups {display:grid;gap:10px;color:var(--secondary)}
+#academic-content .service-row dd.teaching-groups > * {white-space:normal}
+.teaching-university {display:block;color:var(--ink);font-size:15px;font-weight:550;line-height:1.5}
+.teaching-courses {list-style:none;margin:2px 0 0;padding:0}
+.teaching-courses li {margin:0;padding:1px 0;font-size:14px;line-height:1.55;color:var(--secondary)}
+.course-code {font:12.5px/1.5 ui-monospace,monospace;color:var(--muted);white-space:nowrap}
+@media(max-width:680px){#academic-content .service-row dd.service-venues,#academic-content .service-row dd.teaching-groups {padding-left:0}}
+
+/* Awards and Honors: news-style date column instead of the template's
+   single nowrap line, so long titles and details wrap on small screens. */
+#academic-content #awards {margin-top:0}
+#academic-content #awards ul.award-list {overflow:visible}
+#academic-content #awards li.award-entry {display:grid;gap:0;white-space:normal;width:auto;min-width:0;font-size:15px}
+#awards li.award-entry time {font:12px/1.5 ui-monospace,monospace}
+.award-title {display:block;color:var(--ink);font-weight:550;line-height:1.5}
+.award-details {display:block;margin-top:1px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+
+/* Six nav items: tighten spacing on narrow screens so the bar stays on one line. */
+@media(max-width:560px){body .glass-nav a {padding:0 6px;font-size:10.5px}}
+@media(max-width:400px){body .glass-nav a {padding:0 4px;font-size:10px;letter-spacing:-.01em}}
+
+/* ================================================================
+   Lavender Mist palette. Loaded last: overrides the template tokens
+   (academic-glass.css) and remaps its hard-coded blue-grey tints.
+   ================================================================ */
+:root {
+  --page:#F8F7FC; --page-2:#F2EFF9; --surface:#FFFFFF;
+  --mist-a:#E8E3F5; --mist-b:#E6ECF8;
+  --ink:#252438; --secondary:#68647A; --muted:#6B677E;
+  --accent:#8273B5; --accent-hover:#65549C; --accent-rgb:130,115,181; --accent-soft:#B5A5DB;
+  --link:#65549C; --link-hover:#503D88;
+  --line:rgba(130,115,181,.16); --glass:rgba(255,255,255,.65); --highlight:#F2EFF9;
+  --shadow:0 3px 12px rgba(70,55,125,.07);
+  --tint-rgb:130,115,181; --shade-rgb:60,45,110;
+  --selection:rgba(130,115,181,.22); --focus:#8273B5;
+}
+html[data-theme="dark"] {
+  --page:#151423; --page-2:#1C1A30; --surface:#221F38;
+  --mist-a:rgba(56,45,89,.62); --mist-b:rgba(40,38,82,.5);
+  --ink:#F0EDF8; --secondary:#B2ACC8; --muted:#A49EBB;
+  --accent:#B9A8ED; --accent-hover:#E2D9FF; --accent-rgb:185,168,237; --accent-soft:#8E7FC4;
+  --link:#C8B8F5; --link-hover:#E2D9FF;
+  --line:rgba(195,176,245,.18); --glass:rgba(39,35,61,.65); --highlight:#1C1A30;
+  --shadow:0 3px 14px rgba(0,0,0,.25);
+  --tint-rgb:195,176,245; --shade-rgb:8,6,20;
+  --selection:rgba(185,168,237,.30); --focus:#B9A8ED;
+}
+
+/* Page atmosphere: soft diffused mist behind everything (the butterfly canvas sits above it). */
+body {
+  background:
+    radial-gradient(1100px 720px at 6% -8%, var(--mist-a), transparent 62%),
+    radial-gradient(950px 680px at 102% 14%, var(--mist-b), transparent 62%),
+    radial-gradient(1200px 820px at 48% 112%, var(--page-2), transparent 66%),
+    var(--page);
+  background-attachment:fixed;
+}
+::selection {background:var(--selection);color:inherit}
+body a:focus-visible, body button:focus-visible, body summary:focus-visible {outline-color:var(--focus)}
+
+/* Floating navigation, theme toggle and tag filter */
+.glass-nav,.theme-toggle,#tagFilter {
+  background-image:linear-gradient(155deg,#ffffff24,transparent 55%,rgba(var(--tint-rgb),.06));
+  box-shadow:inset 0 -1px 2px rgba(var(--shade-rgb),.06),0 0 0 1px rgba(var(--tint-rgb),.16),0 3px 10px rgba(var(--shade-rgb),.06);
+}
+body .glass-nav a {color:#3A3652}
+body .glass-nav a:hover {color:var(--link)}
+body .glass-nav a[aria-current] {color:var(--ink)}
+.glass-nav-indicator, #tagFilter .tag-btn.active {
+  background:linear-gradient(145deg,rgba(255,255,255,.9),rgba(232,227,245,.75) 55%,rgba(199,188,229,.42));
+  box-shadow:inset 0 1px 1px white,inset 0 -1px 1px rgba(var(--shade-rgb),.08),0 1px 3px rgba(var(--shade-rgb),.10);
+}
+[data-theme="dark"] :is(.glass-nav,.theme-toggle,#tagFilter) {
+  --frost-tint:rgba(21,20,35,.5);
+  border-color:rgba(195,176,245,.2);
+  box-shadow:inset 0 1px 1px rgba(226,217,255,.12),inset 0 -1px 1px rgba(226,217,255,.06),0 3px 10px #0003;
+}
+[data-theme="dark"] .glass-nav-indicator, [data-theme="dark"] #tagFilter .tag-btn.active {
+  background:linear-gradient(145deg,rgba(185,168,237,.24),rgba(185,168,237,.1));
+  box-shadow:inset 0 1px 1px rgba(226,217,255,.28),0 2px 4px #0003;
+}
+[data-theme="dark"] body .glass-nav a {color:#DCD6EE}
+[data-theme="dark"] body .glass-nav a:hover {color:var(--link)}
+[data-theme="dark"] body .glass-nav a[aria-current] {color:var(--ink)}
+:is(.glass-nav,.theme-toggle,#tagFilter,.mountain-actions .mountain-cta,#backToTop)::after {
+  background:radial-gradient(85px circle at var(--shine-x,50%) var(--shine-y,50%),#fff 5%,rgba(181,165,219,.72) 42%,transparent 100%);
+}
+#tagFilter .tag-btn:not(.active):is(:hover,:focus-visible) {background:rgba(var(--tint-rgb),.10)}
+[data-theme="dark"] #tagFilter .tag-btn:not(.active):is(:hover,:focus-visible) {background:rgba(var(--tint-rgb),.12)}
+body .glass-monogram {color:var(--accent)}
+
+/* Portrait social icons: hover and tooltip */
+.portrait-dock a::after {background:rgba(37,36,56,.92)}
+[data-theme="dark"] .portrait-dock a::after {background:rgba(28,26,48,.96);box-shadow:0 0 0 1px var(--line)}
+
+/* Hover glass behind publications, news, service rows */
+#publications tr[data-tags]::before {
+  background:radial-gradient(260px circle at var(--light,50%) var(--light-y,50%),rgba(var(--tint-rgb),.09),transparent),var(--glass);
+  box-shadow:inset 0 1px 1px #ffffffb3,inset 0 -1px 2px rgba(var(--shade-rgb),.05),0 3px 12px rgba(var(--shade-rgb),.06);
+}
+#publications tr[data-tags]::after {
+  background:radial-gradient(210px circle at var(--light,50%) var(--light-y,50%),rgba(130,115,181,.6),transparent 95%),linear-gradient(135deg,rgba(101,84,156,.22),rgba(181,165,219,.18) 55%,rgba(101,84,156,.26));
+}
+[data-theme="dark"] #publications tr[data-tags]::before {box-shadow:inset 0 1px 1px rgba(226,217,255,.12),0 4px 14px #0003}
+[data-theme="dark"] #publications tr[data-tags]::after {
+  background:radial-gradient(210px circle at var(--light,50%) var(--light-y,50%),rgba(226,217,255,.55),transparent 95%),rgba(195,176,245,.14);
+}
+#academic-content :is(.news-entry,.experience-item,#project-list li,.service-row)::before {
+  background:radial-gradient(ellipse at var(--light,50%) 0%,rgba(var(--tint-rgb),.12),transparent 78%),var(--glass);
+}
+#publications .venue-badge.accepted {background:var(--accent-hover);color:#fff}
+[data-theme="dark"] #publications .venue-badge.accepted {background:var(--accent);color:#151423}
+.service-row time {background:rgba(var(--tint-rgb),.12)}
+
+/* Research cards pick up a faint lavender hover border */
+.research-card:is(:hover,:focus-within) {border-color:rgba(var(--tint-rgb),.34);box-shadow:inset 0 1px 1px #fff6,0 6px 22px rgba(var(--shade-rgb),.08)}
+.research-card-figure {border-color:rgba(var(--tint-rgb),.14)}
+
+/* Dialog backdrops */
+#figure-view::backdrop {background:rgba(21,20,35,.5)}
+#news-archive::backdrop {background:rgba(21,20,35,.4)}
+
+/* Mountain footer: lavender dusk (light), midnight sky with faint stars (dark) */
+.mountain-fallback {background:linear-gradient(180deg,#ECE7F7 0%,#D9CFEF 18%,#BBAEE0 38%,#9384C6 60%,#6B5CA0 78%,#40355F 100%)}
+.mountain-fallback::after {
+  background:radial-gradient(ellipse 60% 50% at 30% 100%,rgba(248,247,252,.5),transparent 70%),radial-gradient(ellipse 70% 60% at 75% 100%,rgba(242,239,249,.6),transparent 70%),linear-gradient(180deg,transparent 0%,rgba(232,227,245,.22) 60%,rgba(232,227,245,.5) 100%);
+}
+[data-theme="dark"] .mountain-fallback {
+  background:
+    radial-gradient(1px 1px at 12% 14%,#E2D9FF 60%,transparent 61%),
+    radial-gradient(1px 1px at 27% 31%,#D8CCFA 60%,transparent 61%),
+    radial-gradient(1.5px 1.5px at 41% 9%,#E2D9FF 60%,transparent 61%),
+    radial-gradient(1px 1px at 58% 24%,#C5B3F4 60%,transparent 61%),
+    radial-gradient(1px 1px at 69% 12%,#E2D9FF 60%,transparent 61%),
+    radial-gradient(1.5px 1.5px at 83% 27%,#D8CCFA 60%,transparent 61%),
+    radial-gradient(1px 1px at 92% 8%,#C5B3F4 60%,transparent 61%),
+    radial-gradient(ellipse 70% 45% at 70% 30%,rgba(56,45,89,.7),transparent 70%),
+    linear-gradient(180deg,#151423 0%,#1C1A30 26%,#272143 52%,#382D59 74%,#231D3B 100%);
+}
+[data-theme="dark"] .mountain-fallback::after {
+  background:radial-gradient(ellipse 60% 50% at 30% 100%,rgba(185,168,237,.22),transparent 70%),radial-gradient(ellipse 70% 60% at 75% 100%,rgba(185,168,237,.26),transparent 70%),linear-gradient(180deg,transparent 0%,rgba(56,45,89,.5) 60%,rgba(28,26,48,.8) 100%);
+}
+.mountain-stage::before {
+  background:linear-gradient(var(--page),transparent 42%),
+    linear-gradient(transparent 8%,rgba(34,24,66,.38) 40%,rgba(34,24,66,.52) 58%,rgba(30,22,58,.58) 100%);
+}
+body .mountain-actions .mountain-cta {--frost-tint:rgba(37,26,72,.24);text-shadow:0 1px 3px #0009,0 0 8px rgba(30,22,58,.45)}
+body .mountain-actions .mountain-cta:is(:hover,:focus,:active) {background-color:rgba(37,26,72,.42)}
+.mountain-content a:focus-visible {box-shadow:0 0 0 5px #2A2148}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  body .mountain-cta,body .portrait-dock {background:rgba(52,42,88,.88)}
+}
+
+/* Butterfly canvas: fixed, decorative, never interactive */
+#butterfly-air {position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+@media print, (forced-colors: active) {#butterfly-air {display:none}}
+#publications td a {color:var(--link)}

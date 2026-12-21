@@ -1,0 +1,1 @@
+<li class="news-entry">{% include glass-month.html date=include.item.date %}<span>{{ include.item.body | markdownify | remove: '<p>' | remove: '</p>' | strip }}</span></li>
