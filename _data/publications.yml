@@ -5,7 +5,7 @@
   image: stronger-yet-not-better.png
   areas: [training]
   title: 'Stronger, Yet Not Better: Demystifying Self-Distillation Initialization'
-  authors: '**Leyao Wang**, Rex Ying, Arman Cohan.'
+  authors: '**Leyao Wang**, Rex Ying *, Arman Cohan *.'
   paper_url: 
   venue: 'Under Review'
   selected: true
@@ -91,7 +91,7 @@
   short: User Simulation Survey
   image: user-simulation-survey.png
   areas: [personalization]
-  title: 'Large Language Models for Conversational User Simulation: A Comprehensive Surveyy'
+  title: 'A Survey on LLM-based Conversational User Simulation'
   authors: Bo Ni, **Leyao Wang**, Yu Wang, Branislav Kveton, Franck Dernoncourt, Yu Xia, Hongjie Chen, Reuben Leura, Samyadeep Basu, Subhojyoti Mukherjee, Puneet Mathur, Nesreen Ahmed, Junda Wu, Li Li, Huixin Zhang, Ruiyi Zhang, Tong Yu, Sungchul Kim, Jiuxiang Gu, Zhengzhong Tu, Alexa Siu, Zichao Wang, David Seunghyun Yoon, Nedim Lipka, Namyong Park, Zihao Lin, Trung Bui, Yue Zhao, Tyler Derr, Ryan A Rossi.
   paper_url: https://hal.science/hal-05217179/
   venue: '**EACL 2026**.'
@@ -100,7 +100,7 @@
   short: Healthcare LLM Review
   image: healthcare-llm-review.png
   areas: [evaluation]
-  title: 'Application and Concerns of ChatGPT and Conversational Large Language Models in Healthcare: A Systematic Review'
+  title: 'Applications and Concerns of ChatGPT and Other Conversational Large Language Models in Health Care: Systematic Review'
   authors: '**Leyao Wang** *,  Zhiyu Wan *, Congning Ni, Qingyuan Song, Yang Li, Ellen W Clayton, Bradley Malin, Zhijun Yin.'
   paper_url: https://www.jmir.org/2024/1/e22769
   venue: '**JMIR**.'
@@ -119,7 +119,7 @@
   image: trustworthy-rag-survey.png
   areas: [evaluation]
   title: 'Towards Trustworthy Retrieval Augmented Generation for Large Language Models: A Survey'
-  authors: Bo Ni, Zheyuan Liu ^ , Yongjia Lei ^ , **Leyao Wang** ^,  Yuying Zhao, Xueqi Cheng, Qingkai Zeng, Luna Dong, Yinglong Xia, Krishnaram Kenthapadi, Ryan Rossi, Franck Dernoncourt, Md Mehrab Tanjim, Nesreen Ahmed, Xiaorui Liu, Wenqi Fan, Erik Blasch, Yu Wang *, Meng Jiang *, Tyler Derr *.
+  authors: Bo Ni, Zheyuan Liu †, Yongjia Lei †, **Leyao Wang** †, Yuying Zhao, Xueqi Cheng, Qingkai Zeng, Luna Dong, Yinglong Xia, Krishnaram Kenthapadi, Ryan Rossi, Franck Dernoncourt, Md Mehrab Tanjim, Nesreen Ahmed, Xiaorui Liu, Wenqi Fan, Erik Blasch, Yu Wang *, Meng Jiang *, Tyler Derr *.
   paper_url: https://arxiv.org/abs/2502.06872
   venue: '**CSUR**.'
 - category: Workshop

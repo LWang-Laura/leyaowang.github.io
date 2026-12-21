@@ -28,10 +28,17 @@
         {%- for name in names -%}
           {%- assign clean = name | strip -%}
           {%- if clean == empty -%}{%- continue -%}{%- endif -%}
+          {%- comment -%} Split off a closing period and a trailing * or † contribution mark. {%- endcomment -%}
+          {%- assign dot = '' -%}{%- assign mark = '' -%}
+          {%- assign last = clean | slice: -1, 1 -%}
+          {%- if last == '.' -%}{%- assign dot = '.' -%}{%- assign len = clean.size | minus: 1 -%}{%- assign clean = clean | slice: 0, len | strip -%}{%- endif -%}
+          {%- assign last = clean | slice: -1, 1 -%}{%- assign last2 = clean | slice: -2, 2 -%}
+          {%- if last == '†' or last == '*' and last2 != '**' -%}{%- assign mark = last -%}{%- assign len = clean.size | minus: 1 -%}{%- assign clean = clean | slice: 0, len | strip -%}{%- endif -%}
+          {%- capture sup -%}{%- if mark != '' -%}<sup class="author-mark">{{ mark }}</sup>{%- endif -%}{%- endcapture -%}
           {%- if clean contains '**Leyao Wang**' -%}
-            <strong class="profile-author">{{ clean | escape | replace: '**Leyao Wang**', 'Leyao Wang' }}</strong>
+            <strong class="profile-author">{{ clean | escape | replace: '**Leyao Wang**', 'Leyao Wang' }}{{ sup }}</strong>{{ dot }}
           {%- else -%}
-            <span class="profile-author">{{ clean | escape }}</span>
+            <span class="profile-author">{{ clean | escape }}{{ sup }}</span>{{ dot }}
           {%- endif -%}
           {%- unless forloop.last -%}, {% endunless -%}
         {%- endfor -%}
