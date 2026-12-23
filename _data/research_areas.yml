@@ -4,7 +4,7 @@
 # `core: true` marks flagship papers (emphasized style in the expanded list).
 # `thumb: true` shows the paper as an always-visible thumbnail (image + short name + venue) on the homepage card.
 - key: training
-  title: Learning Mechanisms & Model Adaptation
+  title: Learning Mechanisms & Post-Training
   description: Investigating how supervision interacts with a model's internal state across post-training, data-centric learning, and parameter-efficient adaptation—balancing immediate learning gains with long-term plasticity.
   papers:
     - { id: stronger-yet-not-better, core: true, thumb: true }

@@ -11,7 +11,7 @@
   const dots = $('-dots'), chart = $('-chart'), value = $('-value'), message = $('-message'), pause = $('-pause');
 
   /* ---- Simulation ---- */
-  const N = 460, H = 260, on = { learn: true, adapt: true, oversee: true };
+  const N = 460, H = 260, on = { learn: true, collaborate: true, oversee: true };
   const P = Array.from({ length: N }, (_, i) => {
     const r = Math.sqrt((i + .5) / N), a = i * 2.39996;
     return { x: r * Math.cos(a), y: r * Math.sin(a), s: 0 };
@@ -23,7 +23,7 @@
 
   function step() {
     t++;
-    const c = focus(), aim = on.adapt ? c : { x: .56, y: 0 }, next = [];
+    const c = focus(), aim = on.collaborate ? c : { x: .56, y: 0 }, next = [];
     for (const p of P) {
       let s = p.s;
       const u = Math.random();
@@ -134,7 +134,7 @@
     if (off.length > 1) return 'With ' + off.join(' and ') + ' off, the failures add up.';
     return {
       learn: 'Learn off: new lessons overwrite old ones, so knowledge fades as fast as it forms.',
-      adapt: 'Adapt off: the user moves on, but the agent keeps studying the same place.',
+      collaborate: 'Collaborate off: the user\'s needs change, but the agent keeps learning the old ones.',
       oversee: 'Oversee off: one mistake is taken as truth and spreads to what is learned next.'
     }[off[0]];
   }

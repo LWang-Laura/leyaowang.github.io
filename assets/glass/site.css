@@ -301,14 +301,15 @@ body #academic-content .agent-demo p.agent-demo-caption {grid-column:1/-1;font-s
 .agent-demo button:focus-visible {outline-offset:2px}
 .agent-demo button[aria-pressed="true"] {border-color:var(--accent-soft);background:rgba(var(--accent-rgb),.14);color:var(--link)}
 .agent-demo button[aria-pressed="false"] {border-color:var(--agent-wrong);color:var(--secondary);text-decoration:line-through}
-/* Each switch belongs to one card: Learn 01, Adapt 02, Oversee 03. */
+.agent-demo-number {margin-right:3px;font:12px/1.5 ui-monospace,monospace;color:var(--muted)}
+/* Each switch belongs to one card: 01 Learn, 02 Collaborate, 03 Oversee. */
 .agent-demo ~ .research-grid {--agent-wrong:#C94F27}
 [data-theme="dark"] .agent-demo ~ .research-grid {--agent-wrong:#F0845C}
 .agent-demo:has([data-k="learn"]:is(:hover,:focus-visible)) ~ .research-grid .research-card:nth-child(1),
-.agent-demo:has([data-k="adapt"]:is(:hover,:focus-visible)) ~ .research-grid .research-card:nth-child(2),
+.agent-demo:has([data-k="collaborate"]:is(:hover,:focus-visible)) ~ .research-grid .research-card:nth-child(2),
 .agent-demo:has([data-k="oversee"]:is(:hover,:focus-visible)) ~ .research-grid .research-card:nth-child(3) {border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
 .agent-demo:has([data-k="learn"][aria-pressed="false"]) ~ .research-grid .research-card:nth-child(1),
-.agent-demo:has([data-k="adapt"][aria-pressed="false"]) ~ .research-grid .research-card:nth-child(2),
+.agent-demo:has([data-k="collaborate"][aria-pressed="false"]) ~ .research-grid .research-card:nth-child(2),
 .agent-demo:has([data-k="oversee"][aria-pressed="false"]) ~ .research-grid .research-card:nth-child(3) {border-color:var(--agent-wrong);outline:1px solid var(--agent-wrong)}
 @media(max-width:640px){.agent-demo {grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.agent-demo button {transition:none}}
