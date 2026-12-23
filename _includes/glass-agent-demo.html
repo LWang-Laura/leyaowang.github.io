@@ -1,0 +1,28 @@
+{% comment %}
+  Interactive demo in Research Interests: an illustrative model of an agent that
+  keeps learning. Script: assets/glass/agent-demo.js. Styles: .agent-demo in
+  assets/glass/site.css. Switch order matches the research cards (01, 02, 03).
+{% endcomment %}
+<div class="agent-demo" id="agent-demo" role="group" aria-label="Interactive demo: an AI agent that keeps learning">
+  <p class="visually-hidden">Interactive model of an AI agent that keeps learning. Three switches, learn, collaborate and oversee, change how much of what the user needs the agent gets right over time.</p>
+  <div class="agent-demo-disc"><canvas id="agent-demo-dots" role="img" aria-label="Dots showing what the agent knows"></canvas></div>
+  <div class="agent-demo-panel">
+    <div class="agent-demo-score"><span>What this user needs, answered correctly</span><span class="agent-demo-value" id="agent-demo-value">0%</span></div>
+    <canvas id="agent-demo-chart" role="img" aria-label="Share answered correctly over time"></canvas>
+    <div class="agent-demo-key"><span><i class="is-known"></i>Known</span><span><i class="is-wrong"></i>Wrong</span><span><i class="is-unknown"></i>Not known</span><span><i class="is-focus"></i>User's focus</span></div>
+    <p class="agent-demo-hint" id="agent-demo-hint">Switch one off to see what goes wrong.</p>
+    <div class="agent-demo-buttons" role="group" aria-label="Research directions" aria-describedby="agent-demo-hint">
+      <button type="button" data-k="learn" aria-pressed="true"><span class="agent-demo-number">01</span> Learn</button>
+      <button type="button" data-k="collaborate" aria-pressed="true"><span class="agent-demo-number">02</span> Collaborate</button>
+      <button type="button" data-k="oversee" aria-pressed="true"><span class="agent-demo-number">03</span> Oversee</button>
+    </div>
+    <div class="agent-demo-buttons">
+      <button type="button" id="agent-demo-poison">Give bad feedback</button>
+      <button type="button" id="agent-demo-restart">Restart</button>
+      <button type="button" id="agent-demo-pause">Pause</button>
+    </div>
+    <p class="agent-demo-message" id="agent-demo-message" aria-live="polite" aria-atomic="true">All three on: the agent keeps up with the user and stays reliable.</p>
+  </div>
+  <p class="agent-demo-caption">Illustrative model, not experimental results.</p>
+</div>
+<script defer src="{{ '/assets/glass/agent-demo.js' | relative_url }}"></script>

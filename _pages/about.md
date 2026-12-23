@@ -44,6 +44,7 @@ redirect_from:
 <section id="research" class="reading-section" aria-labelledby="research-title">
   <div class="section-line"><h2 id="research-title">Research Interests</h2></div>
   <p class="section-lead">My research aims to understand and enable <strong>reliable lifelong learning in AI systems</strong>—moving from static models toward <strong>self-evolving agents</strong> that continually improve while remaining trustworthy. My work spans three connected directions:</p>
+  {% include glass-agent-demo.html %}
   <div class="research-grid">
     {% for area in site.data.research_areas %}
     <article class="research-card">
