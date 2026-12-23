@@ -205,9 +205,11 @@
 
   // ---------- state ----------
   // Life cycle: seconds spent in each stage. The cycle repeats for as long as the page is open.
-  const LIFE = { caterpillar: 9, spin: 2.4, chrysalis: 5, emerge: 4.5, rest: 2.5, butterfly: 24, fade: 3 };
+  const LIFE = { caterpillar: 4, spin: 1.5, chrysalis: 2, emerge: 3, rest: 1, butterfly: 30, fade: 2.5 };
+  const CROSS_AT = 5; // seconds into each flight when the butterfly sets off for the other margin
+  const EMERGE_K = 4.5 / LIFE.emerge; // the emergence is choreographed on a 4.5 s clock
   const NEXT = { caterpillar: 'spin', spin: 'chrysalis', chrysalis: 'emerge', emerge: 'rest', rest: 'butterfly', butterfly: 'fade', fade: 'caterpillar' };
-  const life = { stage: 'caterpillar', t: 0, x: 0, y: 0 };
+  const life = { stage: 'caterpillar', t: 0, x: 0, y: 0, crossed: false };
   const solo = canvas.dataset.stage === 'solo'; // stand-alone preview: no reading column to avoid
   const cycling = () => (solo || !mobile) && !still.matches; // phones and reduced motion keep the plain butterfly
   let branch = [];
@@ -215,7 +217,7 @@
   const fly = {
     x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, heading: 0, bank: 0, depth: 1,
     phase: 0, freq: 2, amp: .7, mid: .5, mode: 'flap', modeT: 4, hoverT: 0,
-    dissolve: -1, nextDissolve: rand(45, 90), t: 0, open: 1, seed: Math.random() * 100
+    dissolve: -1, nextDissolve: rand(45, 90), t: 0, open: 1, cross: 0, seed: Math.random() * 100
   };
   const mouse = { x: -1e4, y: -1e4, on: false };
 
@@ -252,8 +254,17 @@
     pickTarget(!life.x);
     life.x = solo ? w / 2 : clamp(fly.tx, unit * 1.1, w - unit * 1.1); life.y = solo ? h * .36 : rand(h * .24, h * .5);
   }
+  function crossOver() { // fly behind the page to the opposite margin, if both margins have room
+    const half = unit * 1.15, pad = 18, need = 2 * half + 2 * pad;
+    const both = solo || (col[0] > need && w - col[1] > need);
+    if (!both) return;
+    const toLeft = fly.x > w / 2, lo = half + pad;
+    fly.tx = solo ? (toLeft ? lo : w - lo) : toLeft ? rand(lo, col[0] - lo) : rand(col[1] + lo, w - lo);
+    fly.ty = clamp(fly.y + (fly.y > h / 2 ? -1 : 1) * rand(.15, .35) * h, h * .15, h * .8);
+    fly.cross = Math.max(105, Math.abs(fly.tx - fly.x) / 9); fly.hoverT = 0; fly.mode = 'flap'; fly.modeT = 20;
+  }
   function go(stage) {
-    life.stage = stage; life.t = 0;
+    life.stage = stage; life.t = 0; life.crossed = false; fly.cross = 0;
     if (stage === 'caterpillar') settle();
     if (stage === 'emerge' || stage === 'rest') { fly.x = life.x + HANG_X * unit; fly.y = life.y + HANG_Y * unit; fly.vx = fly.vy = fly.heading = fly.bank = 0; fly.dissolve = -1; }
     if (stage === 'butterfly') { fly.open = 1; fly.hoverT = 0; fly.mode = 'flap'; fly.modeT = 5; pickTarget(); }
@@ -291,10 +302,11 @@
     const f = fly; f.t += dt;
     if (cycling()) {
       life.t += dt;
-      if (life.t >= LIFE[life.stage]) go(NEXT[life.stage]);
+      if (life.stage === 'butterfly' && !life.crossed && life.t >= CROSS_AT) { life.crossed = true; crossOver(); }
+      if (life.t >= LIFE[life.stage] && !fly.cross) go(NEXT[life.stage]); // never dissolve half way across
       if (life.stage !== 'butterfly' && life.stage !== 'fade') {
         // wings start folded together and small, then open; slow beats while they dry
-        const e = life.stage === 'emerge' ? smooth((life.t - 1.4) / 2.8) : life.stage === 'rest' ? 1 : 0;
+        const e = life.stage === 'emerge' ? smooth((life.t * EMERGE_K - 1.4) / 2.8) : life.stage === 'rest' ? 1 : 0;
         f.open = e; f.mid = lerp(1.32, .5, e); f.amp = lerp(.04, .34, e); f.phase += TAU * .7 * dt; f.freq = .7;
         stepMotes(dt); return;
       }
@@ -307,11 +319,12 @@
     }
     const dx = f.tx - f.x, dy = f.ty - f.y, dist = Math.hypot(dx, dy);
     if (f.hoverT > 0) { f.hoverT -= dt; if (f.hoverT <= 0) pickTarget(); }
-    else if (dist < 34) { if (Math.random() < .45) { f.hoverT = rand(2, 4.5); f.mode = 'flap'; } else pickTarget(); }
+    else if (dist < (f.cross ? 60 : 34)) { f.cross = 0; if (Math.random() < .45) { f.hoverT = rand(2, 4.5); f.mode = 'flap'; } else pickTarget(); }
     const hovering = f.hoverT > 0 || f.dissolve >= 0;
     // desired velocity: toward target, with a slow wander, slower while gliding/hovering
     let speed = (f.mode === 'glide' ? 52 : 44) * (mobile ? .75 : 1) * (1 + .25 * noise(f.t * .3, f.seed));
-    const wander = noise(f.t * .55, f.seed + 3) * .6;
+    if (f.cross) speed = f.cross;
+    const wander = (f.cross ? .5 : 1) * noise(f.t * .55, f.seed + 3) * .6;
     let ux = dist ? dx / dist : 0, uy = dist ? dy / dist : 0;
     const c = Math.cos(wander), s = Math.sin(wander);
     let desx = (ux * c - uy * s) * speed, desy = (ux * s + uy * c) * speed;
@@ -321,8 +334,8 @@
       const mx = f.x - mouse.x, my = f.y - mouse.y, md = Math.hypot(mx, my);
       if (md < 170 && md > 1) { const k = 55 * (1 - md / 170); desx += mx / md * k; desy += my / md * k; }
     }
-    // keep the wings out of the reading column when a margin exists
-    if (!mobile) {
+    // keep the wings out of the reading column when a margin exists (unless crossing it on purpose)
+    if (!mobile && !f.cross) {
       const half = unit * 1.15 + 14, inL = col[0] - f.x, inR = f.x - col[1];
       if (col[0] > 2 * half && inL < half && inL > -60) desx -= (half - inL) * 2.2;
       if (w - col[1] > 2 * half && inR < half && inR > -60) desx += (half - inR) * 2.2;
@@ -394,7 +407,7 @@
     if (mobile) return .26;
     const inner = (x > col[0] && x < col[1]);
     const edge = Math.min(Math.abs(x - col[0]), Math.abs(x - col[1]));
-    return inner ? lerp(.45, .2, clamp(edge / 60)) : lerp(.45, 1, clamp((edge - unit * .6) / 80));
+    return inner ? lerp(.45, fly.cross ? .38 : .2, clamp(edge / 60)) : lerp(.45, 1, clamp((edge - unit * .6) / 80));
   }
 
   function draw(dt) {
@@ -440,12 +453,13 @@
     // life cycle blend: M 0 caterpillar -> 1 chrysalis -> 2 butterfly; G gathers scattered glyphs (1 = scattered)
     const L = life, on = cycling(), st = on ? L.stage : 'butterfly', u = unit;
     const small = on && (st === 'caterpillar' || st === 'spin' || st === 'chrysalis' || st === 'emerge');
-    const G = !on ? 0 : st === 'caterpillar' ? 1 - smooth(L.t / 2.2) : st === 'fade' ? smooth(L.t / LIFE.fade) : 0;
+    const G = !on ? 0 : st === 'caterpillar' ? 1 - smooth(L.t / 1.3) : st === 'fade' ? smooth(L.t / LIFE.fade) : 0;
+    const et = L.t * EMERGE_K;
     const lifeBase = zoneAlpha(L.x, L.y) * (dark ? .92 : 1);
-    const crawl = st === 'caterpillar' ? lerp(.62, .12, smooth((L.t - 1) / (LIFE.caterpillar - 1.6))) : .12;
-    const moving = st === 'caterpillar' ? smooth((L.t - 1.2) / .8) * smooth((LIFE.caterpillar - L.t) / 1) : 0;
-    const shake = st === 'emerge' ? Math.sin(f.t * 34) * .018 * smooth(L.t / .5) * (1 - smooth((L.t - 1.2) / .4)) : 0;
-    const sway = (st === 'chrysalis' ? .07 * Math.sin(L.t * 1.9) * smooth(L.t / 1) * smooth((LIFE.chrysalis - L.t) / 1) : 0) + shake;
+    const crawl = st === 'caterpillar' ? lerp(.62, .12, smooth((L.t - .6) / (LIFE.caterpillar - 1))) : .12;
+    const moving = st === 'caterpillar' ? smooth((L.t - .7) / .5) * smooth((LIFE.caterpillar - L.t) / .6) : 0;
+    const shake = st === 'emerge' ? Math.sin(f.t * 34) * .018 * smooth(et / .5) * (1 - smooth((et - 1.2) / .4)) : 0;
+    const sway = (st === 'chrysalis' ? .08 * Math.sin(L.t * 3.1) * smooth(L.t / .4) * smooth((LIFE.chrysalis - L.t) / .4) : 0) + shake;
     const catAt = (c, out) => {
       const wave = Math.sin(f.t * 4.2 + c.seg * .95), lift = c.foot ? 0 : Math.max(0, wave) * .075 * moving;
       out[0] = L.x + (c.x + crawl + Math.cos(f.t * 4.2 + c.seg * .95) * .022 * moving) * u; out[1] = L.y + (c.y - lift) * u;
@@ -455,7 +469,7 @@
       out[0] = L.x + (HANG_X + c.x * cs - y * sn) * u; out[1] = L.y + (c.x * sn + y * cs) * u;
     };
     if (on && st !== 'butterfly' || on && L.t < 2.5) { // twig: grows in with the caterpillar, fades once the butterfly has left
-      const grow = st === 'caterpillar' ? smooth(L.t / 1.8) : st === 'fade' ? 0 : 1, gone = st === 'butterfly' ? 1 - smooth(L.t / 2.5) : 1;
+      const grow = st === 'caterpillar' ? smooth(L.t / 1.2) : st === 'fade' ? 0 : 1, gone = st === 'butterfly' ? 1 - smooth(L.t / 2.5) : 1;
       pen.font = '600 ' + font + 'px ui-monospace, Menlo, monospace';
       if (grow) for (const b of branch) {
         const k = clamp(grow * 1.6 - (1 - b.k) * .6); if (!k) continue;
@@ -463,7 +477,7 @@
         pen.fillText(b.g || (b.g = glyphFor(b.tx, b.ty)), L.x + b.x * u, L.y + b.y * u);
       }
       if (st === 'emerge' || st === 'rest' || st === 'butterfly') { // the empty shell stays behind, pale, and splits
-        const crack = st === 'emerge' ? smooth((L.t - 1.1) / 1.2) : 1, shown = st === 'emerge' ? smooth((L.t - 1) / .6) : 1;
+        const crack = st === 'emerge' ? smooth((et - 1.1) / 1.2) : 1, shown = st === 'emerge' ? smooth((et - 1) / .6) : 1;
         for (const q of pts) if (q.pupA && q.pup.role !== 'fill') {
           pupAt(q.pup, A); pen.fillStyle = C.fill; pen.globalAlpha = clamp(lifeBase * .5 * shown * gone * (st === 'emerge' ? 1 : 1 - .45 * smooth(L.t / 2)));
           pen.fillText(q.pup.ch || glyphFor(q.pup.tx, q.pup.ty), A[0] + Math.sign(q.pup.x) * crack * .1 * u * clamp(q.pup.y + .6), A[1]);
@@ -486,7 +500,7 @@
         if (small) {
           tone = lifeBase; let slot;
           if (st === 'emerge') { // glyphs leave the shell a few at a time
-            const m = smooth((L.t - 1 - q.jit * .7) / 1.3); pupAt(q.pup, B);
+            const m = smooth((et - 1 - q.jit * .7) / 1.3); pupAt(q.pup, B);
             x = lerp(B[0], x, m); y = lerp(B[1], y, m); a = lerp(q.pupA, a, m); if (m < .5) slot = q.pup;
           } else {
             catAt(q.cat, A); pupAt(q.pup, B);
