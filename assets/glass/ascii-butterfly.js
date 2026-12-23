@@ -206,6 +206,7 @@
   // ---------- state ----------
   // Life cycle: seconds spent in each stage. The cycle repeats for as long as the page is open.
   const LIFE = { caterpillar: 4, spin: 1.5, chrysalis: 2, emerge: 3, rest: 1, butterfly: 30, fade: 2.5 };
+  const SPEED = .65; // overall pace of the whole animation: 1 = original, lower = slower
   const CROSS_AT = 5; // seconds into each flight when the butterfly sets off for the other margin
   const EMERGE_K = 4.5 / LIFE.emerge; // the emergence is choreographed on a 4.5 s clock
   const NEXT = { caterpillar: 'spin', spin: 'chrysalis', chrysalis: 'emerge', emerge: 'rest', rest: 'butterfly', butterfly: 'fade', fade: 'caterpillar' };
@@ -534,7 +535,7 @@
   // ---------- loop ----------
   let raf = 0, last = 0;
   function frame(now) {
-    const dt = last ? Math.min(.05, (now - last) / 1000) : 0;
+    const dt = (last ? Math.min(.05, (now - last) / 1000) : 0) * SPEED;
     last = now;
     step(dt); draw(dt);
     raf = requestAnimationFrame(frame);
