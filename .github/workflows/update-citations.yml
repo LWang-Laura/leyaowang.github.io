@@ -2,7 +2,12 @@ name: Update Google Scholar citations
 
 # Daily refresh of _data/gs_data_shieldsio.json (the homepage citations badge).
 # Optional: add a SERPAPI_KEY repository secret for more reliable retrieval;
-# without it the public Scholar profile page is read directly.
+# without it the public Scholar profile page is read directly, which Google
+# often refuses for GitHub's servers (HTTP 403).
+#
+# GitHub runs the schedule only from the copy of this file on the repository's
+# default branch. Whichever branch that is, the job below always checks out,
+# commits to and publishes PAGES_BRANCH.
 
 on:
   schedule:
@@ -10,38 +15,44 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write          # only to commit the updated JSON file
+  contents: write          # commit the updated JSON file
+  pages: write             # request a Pages build
 
 concurrency:
   group: update-citations
   cancel-in-progress: false
+
+env:
+  PAGES_BRANCH: master     # the branch GitHub Pages deploys from
 
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check out the default branch
+      - name: Check out the published branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ env.PAGES_BRANCH }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
+      # If this fails, the run stops here and is marked as failed. Nothing is
+      # committed, so the badge keeps the last good count.
       - name: Fetch citation count
         id: fetch
-        continue-on-error: true   # keep the last good count if Scholar is unavailable
         env:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python scripts/update_scholar_citations.py
 
-      - name: Report failure
-        if: steps.fetch.outcome == 'failure'
-        run: echo "::warning title=Citations not updated::Google Scholar could not be read; the existing badge count was kept."
+      - name: Explain the failure
+        if: failure() && steps.fetch.outcome == 'failure'
+        run: echo "::error title=Citations not updated::Google Scholar could not be read; the existing badge count was kept. Add or check the SERPAPI_KEY secret."
 
       - name: Commit if the count changed
-        if: steps.fetch.outcome == 'success'
         run: |
           if git diff --quiet -- _data/gs_data_shieldsio.json; then
             echo "Count unchanged; no commit."
@@ -51,4 +62,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add _data/gs_data_shieldsio.json
           git commit -m "Update Google Scholar citation count"
-          git push
+          git push origin "HEAD:$PAGES_BRANCH"
+
+      # Commits pushed with GITHUB_TOKEN do not start a Pages build, so ask for
+      # one. Comparing with the last build also retries a request that failed
+      # on an earlier day, when the count itself has not changed since.
+      - name: Publish if the site is behind
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(git rev-parse HEAD)
+          built=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq .commit)
+          if [ "$head" = "$built" ]; then
+            echo "The latest Pages build already covers $head."
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
