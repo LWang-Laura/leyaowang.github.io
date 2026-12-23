@@ -33,7 +33,7 @@ body #academic-content p.research-card-description {margin:8px 0 0;font-size:13.
 .research-card-thumbs li {min-width:0;margin:0}
 #academic-content a.research-card-thumb[href] {display:block;color:var(--ink)!important;text-decoration:none!important}
 .research-card-figure {position:relative;display:block;aspect-ratio:4/3;border:1px solid #0001;border-radius:10px;overflow:hidden;background:white}
-.research-card-figure img {position:absolute;inset:0;width:100%;height:100%;padding:4px;object-fit:contain;transition:transform .45s var(--ease)}
+.research-card-figure img {position:absolute;inset:0;box-sizing:border-box;width:100%;height:100%;padding:4px;object-fit:contain;transition:transform .45s var(--ease)}
 .research-card-thumb-title {display:-webkit-box;margin-top:6px;font-size:12.5px;font-weight:550;line-height:1.35;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}
 #academic-content a.research-card-thumb[href]:is(:hover,:focus-visible) .research-card-figure img {transform:scale(1.04)}
 #academic-content a.research-card-thumb[href]:is(:hover,:focus-visible) .research-card-thumb-title {color:var(--link)!important}

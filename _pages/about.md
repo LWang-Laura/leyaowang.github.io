@@ -88,12 +88,6 @@ redirect_from:
   </tbody></table>
 </section>
 
-
-
-{% include glass-service.html %}
-{% include glass-awards.html %}
-</main>
-
 <section id="news" class="reading-section" aria-labelledby="news-title">
   <div class="section-line">
     <h2 id="news-title">News</h2>
@@ -114,3 +108,7 @@ redirect_from:
     </div>
   </dialog>
 </section>
+
+{% include glass-service.html %}
+{% include glass-awards.html %}
+</main>
